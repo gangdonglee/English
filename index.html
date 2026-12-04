@@ -3,15 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>9급 공무원(전산직) 영어 학습</title>
+  <title>9급 공무원(전산직) 학습</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="subjects/study.css" />
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>9급 공무원 <span class="accent">전산직 영어</span></h1>
-      <p>국가직 9급 기출(2016~2025) 기반 학습 — 어휘 · 어법 · 독해</p>
+      <h1>9급 공무원 전산직 <span class="accent" id="subject-name">영어</span></h1>
+      <p id="subject-desc">국가직 9급 기출(2016~2025) 기반 학습 — 어휘 · 어법 · 독해</p>
     </header>
+
+    <!-- 과목 선택 (subjects/study.js가 채움) -->
+    <nav class="subject-nav" id="subject-nav" aria-label="과목 선택"></nav>
+
+    <!-- ===================== 과목: 영어 ===================== -->
+    <div id="subject-eng">
 
     <div class="stats">
       <div class="stat">외운 단어<b id="stat-words">0 / 0</b></div>
@@ -223,9 +230,22 @@
       </div>
     </section>
 
+    <div class="center" style="margin-top:30px">
+      <button class="btn ghost small" id="btn-reset">영어 기록 초기화</button>
+    </div>
+    </div><!-- /#subject-eng -->
+
+    <!-- ===================== 과목: 컴퓨터일반 · 정보보호론 ===================== -->
+    <div id="subject-study" style="display:none">
+      <div class="stats" id="study-stats"></div>
+      <div id="study-body"></div>
+      <div class="center" style="margin-top:30px">
+        <button class="btn ghost small" id="study-reset">이 과목 기록 초기화</button>
+      </div>
+    </div>
+
     <footer>
-      <button class="btn ghost small" id="btn-reset">기록 초기화</button>
-      <p style="margin-top:10px">진행 상황은 이 브라우저에 자동 저장됩니다.</p>
+      <p style="margin-top:10px">진행 상황은 이 브라우저에 과목별로 자동 저장됩니다.</p>
     </footer>
   </div>
 
@@ -233,5 +253,11 @@
   <script src="kichul.js"></script>
   <script src="book.js"></script>
   <script src="app.js"></script>
+  <!-- 컴퓨터일반 · 정보보호론 (목차 → 콘텐츠 → 계산 로직 → 위젯 → 렌더러 순) -->
+  <script src="subjects/curriculum.js"></script>
+  <script src="subjects/content/cache-mapping.js"></script>
+  <script src="subjects/cache-math.js"></script>
+  <script src="subjects/widgets-cache.js"></script>
+  <script src="subjects/study.js"></script>
 </body>
 </html>

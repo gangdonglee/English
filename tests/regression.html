@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>회귀 테스트</title>
+<style>body{font:13px monospace;background:#111;color:#ddd}iframe{border:1px solid #444;display:block;margin:6px 0}</style>
+</head>
+<body>
+<!-- 사용법: 저장소 루트에서 정적 서버 실행(python -m http.server 8765) 후
+     http://localhost:8765/tests/regression.html 접속. 결과는 #out 에 표시.
+     ⚠ 이 페이지는 같은 출처(localhost:8765)의 localStorage를 비우고 시작합니다.
+       실제 사용 중인 사이트(github.io)의 기록과는 출처가 달라 영향 없음. -->
+<pre id="out">RUNNING</pre>
+<script>
+(async () => {
+  /* 실제 사이트(github.io)에서 열면 학습 기록이 지워지므로 로컬 서버에서만 실행 */
+  if (!["localhost", "127.0.0.1"].includes(location.hostname)) {
+    document.getElementById("out").textContent =
+      "이 테스트는 localhost 에서만 실행됩니다. (실제 사이트의 학습 기록 보호를 위해 아무것도 하지 않았습니다)";
+    return;
+  }
+  const lines = []; let fail = 0;
+  const ok = (c, m) => { lines.push((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const ENG = "gong9_eng_v2", CS = "gong9_cs_v1";
+  let frame;
+  function load(hash = "", width = 880) {
+    if (frame) frame.remove();
+    return new Promise((res) => {
+      frame = document.createElement("iframe");
+      frame.style.width = width + "px"; frame.style.height = "800px";
+      frame.onload = () => setTimeout(() => res(frame), 150);
+      frame.src = "../index.html" + hash;
+      document.body.appendChild(frame);
+    });
+  }
+  const D = () => frame.contentDocument;
+  const W = () => frame.contentWindow;
+  const $ = (s) => D().querySelector(s);
+  const $$ = (s) => [...D().querySelectorAll(s)];
+  const click = async (el) => { el.click(); await sleep(60); };
+  const txt = (s) => ($(s) ? $(s).textContent : "");
+
+  try {
+    /* ---------- 1. 기존 영어 기록 보존 ---------- */
+    localStorage.clear();
+    const now = Date.now();
+    const SAMPLE = {
+      solved: 10, correct: 7, knownWords: [], lastDay: 3,
+      kichul: { "2020": { best: 15, total: 20 } },
+      srs: { contain: { box: 2, due: now - 1000, last: now - 5e8 }, obtain: { box: 1, due: now + 9e9, last: now } },
+    };
+    localStorage.setItem(ENG, JSON.stringify(SAMPLE));
+    const engSnap = localStorage.getItem(ENG);
+
+    await load();
+    ok(txt("#stat-words") === "2 / 2400", "영어 외운 단어 표시 2 / 2400 → " + txt("#stat-words"));
+    ok(txt("#stat-solved") === "10", "영어 푼 문제 10");
+    ok(txt("#stat-acc") === "70%", "영어 정답률 70%");
+    ok(txt("#stat-review") === "1", "오늘 복습 1");
+    ok(txt("#year-grid").includes("최고 15/20"), "기출 2020 최고점 표시");
+    ok($$(".subject-btn").length === 3, "과목 버튼 3개(영어/컴퓨터일반/정보보호론)");
+    ok($(".subject-btn.active").dataset.subject === "eng", "첫 화면 영어");
+    ok($("#subject-study").style.display === "none" && $("#subject-eng").style.display === "", "영어 화면만 표시");
+    ok(W().location.hash === "", "영어 화면 주소에 해시 없음");
+    ok(localStorage.getItem(ENG) === engSnap, "로드만으로 영어 기록 변화 없음");
+
+    /* ---------- 2. 컴퓨터일반 ---------- */
+    await click($('.subject-btn[data-subject="cs"]'));
+    ok($("#subject-eng").style.display === "none", "컴퓨터일반 선택 시 영어 화면 숨김");
+    ok(txt("#subject-name") === "컴퓨터일반", "제목 과목명 변경");
+    ok(txt("#study-body").includes("컴퓨터구조") && txt("#study-body").includes("CPU 및 캐시 기억장치"), "목차 트리: 컴퓨터구조 > CPU 및 캐시 기억장치");
+    await click($('.tree-topic[data-topic="cache-mapping"]'));
+    ok(W().location.hash === "#cs/cache-mapping/theory", "주소 해시 " + W().location.hash);
+    const tabs = $$(".study-subtabs .subtab").map((b) => b.dataset.tab);
+    ok(tabs.join() === "theory,viz,calc,ox,gen,memo", "탭 6개: " + tabs.join());
+
+    // 이론
+    ok($$("#topic-tab .concept").length >= 5, "이론 섹션 " + $$("#topic-tab .concept").length + "개");
+    ok($$("#topic-tab .cmp tbody tr").length === 8, "비교표 8행");
+    ok($$("#topic-tab sub").length > 0, "log₂ 아래첨자를 <sub>로 렌더");
+
+    // 시각화
+    await click($('.subtab[data-tab="viz"]'));
+    ok($$(".map-svg").length === 3, "SVG 3개");
+    await click($('.blk-pick .chip[data-b="6"]'));
+    const card = (m) => $(`.map-card[data-mode="${m}"]`);
+    ok(card("direct").querySelectorAll(".ln.ok").length === 1 && card("direct").querySelector(".ln.ok").textContent.includes("라인 2"), "직접: 블록6 → 라인2");
+    ok(card("full").querySelectorAll(".ln.ok").length === 4, "완전 연관: 4라인 가능");
+    ok(card("set2").querySelectorAll(".ln.ok").length === 2 && card("set2").textContent.includes("6 mod 2 = 0"), "2-way: 블록6 → 집합0");
+    ok(card("direct").textContent.includes("6 mod 4 = 2"), "MOD 과정 표시");
+    ok(card("full").querySelectorAll(".arw").length === 4, "완전 연관 화살표 4개");
+    const blk3 = card("direct").querySelector('.blk[data-b="3"]');
+    blk3.dispatchEvent(new MouseEvent("click", { bubbles: true })); await sleep(60);
+    ok(card("direct").textContent.includes("3 mod 4 = 3"), "SVG 블록 직접 클릭");
+
+    // 계산기
+    await click($('.subtab[data-tab="calc"]'));
+    ok(txt("#calc-out").includes("20비트") && txt("#calc-out").includes("64개"), "계산기 기본값(32/16KB/64B/4-way) Tag 20, 집합 64");
+    const sel = (k) => $(`select[data-k="${k}"]`);
+    const setSel = async (k, v) => { sel(k).value = v; sel(k).dispatchEvent(new Event("change")); await sleep(60); };
+    await setSel("ways", "full");
+    ok(txt("#calc-out").includes("26비트") && txt("#calc-out").includes("필드 없음"), "완전 연관: Tag 26, Index 없음");
+    ok($$(".bitbar .bit-seg").length === 2, "완전 연관 비트바 2칸");
+    await setSel("cacheKB", "64");
+    await setSel("addrBits", "16");
+    ok(!!$(".err-msg") , "16비트+64KB 오류 메시지");
+    ok([...sel("cacheKB").options].find((o) => o.value === "64").disabled, "주소 공간 초과 용량 선택 제한");
+    await setSel("cacheKB", "4"); await setSel("ways", "2"); await setSel("blockB", "16");
+    ok(txt("#calc-out").includes("Tag5") || $$(".mini-stats b")[3].textContent === "5비트", "16비트·4KB·16B·2-way Tag 5");
+    const segs = $$(".bitbar .bit-seg").map((s) => s.style.flexGrow);
+    ok(segs.join() === "5,7,4", "비트바 너비 비례(flex 5,7,4) → " + segs.join());
+
+    // OX
+    await click($('.subtab[data-tab="ox"]'));
+    ok($$(".ox-q").length === 6 && $$(".src-badge").every((b) => b.textContent === "기출형"), "OX 6문항 + 기출형 표시");
+    await click($('.ox-btn[data-id="cm-ox-1"][data-v="O"]'));
+    await click($('.ox-btn[data-id="cm-ox-3"][data-v="X"]'));
+    ok($('.ox-q[data-q="cm-ox-1"]').classList.contains("wrong-q") && $('.ox-q[data-q="cm-ox-1"] .explain.show'), "OX1 O 선택 → 오답 + 해설 즉시 표시");
+    ok($('.ox-q[data-q="cm-ox-3"]').classList.contains("correct-q"), "OX3 X 선택 → 정답");
+    ok(txt("#ox-sum").includes("2/6") && txt("#ox-sum").includes("50%"), "진행률 2/6 · 정답률 50%");
+    await click($("#ox-wrong"));
+    ok($$(".ox-q").length === 1 && $(".ox-q").dataset.q === "cm-ox-1", "오답만 다시 풀기 → 1문항");
+    await click($('.ox-btn[data-id="cm-ox-1"][data-v="X"]'));
+    await click($("#ox-wrong"));
+    ok(txt("#ox-sum").includes("틀린 문제가 없어요"), "오답 없으면 안내");
+    await click($("#ox-all"));
+    ok($$(".ox-q").length === 6 && $$(".ox-q.correct-q, .ox-q.wrong-q").length === 0, "전체 다시 풀기 → 6문항 초기화");
+
+    // 계산 문제
+    await click($('.subtab[data-tab="gen"]'));
+    for (const t of ["lines", "sets", "tag", "offset", "index", "place", "compare"]) {
+      await click($(`.gen-types .chip[data-t="${t}"]`));
+      const opts = $$("#gen-q .option");
+      ok(opts.length === 4, `계산 문제(${t}) 보기 4개`);
+      await click(opts[0]);
+      ok(!!$("#gen-q .opt-why") && $$("#gen-q .opt-why > div").length === 4 && $$("#gen-q .steps li").length >= 6, `계산 문제(${t}) 풀이 + 보기별 해설`);
+    }
+
+    // 암기 카드
+    await click($('.subtab[data-tab="memo"]'));
+    const b0 = $(".blank");
+    ok(b0 && !b0.classList.contains("open"), "빈칸 가려짐");
+    await click(b0);
+    ok(b0.classList.contains("open"), "빈칸 클릭 → 정답 표시");
+    await click($(".memo-check"));
+    ok(txt("#memo-count").startsWith("외운 카드 1"), "암기 카드 외움 기록");
+
+    /* ---------- 3. 저장 분리 ---------- */
+    ok(localStorage.getItem(ENG) === engSnap, "컴퓨터일반 학습 후에도 영어 기록 그대로(바이트 단위 일치)");
+    const cs = JSON.parse(localStorage.getItem(CS) || "{}");
+    const rec = cs.topics && cs.topics["cache-mapping"];
+    ok(rec && rec.ox["cm-ox-1"].ok === true && rec.ox["cm-ox-1"].tries === 2 && rec.oxLog.tries === 3, "OX 기록 저장(시도 3회)");
+    ok(rec && rec.gen.solved === 7, "계산 문제 기록 저장 7회");
+    ok(txt("#study-stats").includes("OX 진행률"), "과목 통계 바 표시");
+
+    /* ---------- 4. 새로고침 후 복원 ---------- */
+    await load();
+    ok($(".subject-btn.active").dataset.subject === "cs", "새로고침 후 마지막 과목(컴퓨터일반) 복원");
+    ok(W().location.hash.startsWith("#cs/cache-mapping"), "마지막 주제 복원 " + W().location.hash);
+
+    /* ---------- 5. 정보보호론(확장 구조) ---------- */
+    await click($('.subject-btn[data-subject="sec"]'));
+    ok(txt("#study-body").includes("준비 중"), "정보보호론: 준비 중 안내");
+    ok($("#study-stats").style.display === "none", "정보보호론: 빈 통계 숨김");
+
+    /* ---------- 6. 과목별 초기화 ---------- */
+    await click($('.subject-btn[data-subject="cs"]'));
+    W().confirm = () => true;
+    await click($("#study-reset"));
+    ok(localStorage.getItem(CS) === null, "컴퓨터일반 초기화 → cs 키 삭제");
+    ok(localStorage.getItem(ENG) === engSnap, "컴퓨터일반 초기화 후에도 영어 기록 그대로");
+
+    /* ---------- 7. 영어로 돌아가 기존 기능 ---------- */
+    await click($('.subject-btn[data-subject="eng"]'));
+    ok(txt("#stat-words") === "2 / 2400" && txt("#stat-acc") === "70%", "영어 복귀 후 통계 동일");
+    ok(W().location.hash === "", "영어 복귀 시 해시 제거");
+    await click($('.tab[data-tab="vocab"]'));
+    ok($("#panel-vocab").classList.contains("active"), "영어 어휘 탭 전환");
+    ok($$("#day-grid .day-card").length === 48, "Day 48개");
+    ok($$("#day-grid .day-card")[0].textContent.includes("2 / 50"), "Day 01 진행 2/50");
+    await click($$("#day-grid .day-card")[0]);
+    ok(txt("#flash-front").includes("contain"), "Day 01 첫 카드 contain");
+    await click($('#panel-vocab .subtab[data-v="review"]'));
+    ok($("#rev-study").style.display === "block" && txt("#rev-front").includes("contain"), "SRS 복습 대기 contain");
+    await click($('.tab[data-tab="grammar"]'));
+    ok($$("#gq .exam-q").length === 10, "어법 기출 10문항");
+    await click($('.tab[data-tab="reading"]'));
+    ok($$("#rq .exam-q").length >= 1, "독해 기출 표시");
+    await click($('.tab[data-tab="kichul"]'));
+    await click($$("#year-grid .year-card")[0]);
+    ok($$("#exam-questions .exam-q").length === 20, "기출 연도 20문항");
+    const after = JSON.parse(localStorage.getItem(ENG));
+    ok(JSON.stringify(after.srs) === JSON.stringify(SAMPLE.srs) && after.solved === 10 && after.kichul["2020"].best === 15, "영어 기존 학습 데이터(srs·기출·통계) 보존");
+    W().confirm = () => true;
+    await click($("#btn-reset"));
+    await sleep(400);
+    ok(localStorage.getItem(ENG) === null, "영어 초기화 버튼은 영어 키만 삭제(기존 동작)");
+
+    /* ---------- 8. 모바일 360px 가로 스크롤 없음 ---------- */
+    localStorage.clear();
+    for (const tab of ["theory", "viz", "calc", "ox", "gen", "memo"]) {
+      await load("#cs/cache-mapping/" + tab, 360);
+      const de = D().documentElement;
+      ok(de.scrollWidth <= de.clientWidth, `360px ${tab}: 가로 스크롤 없음 (${de.scrollWidth} ≤ ${de.clientWidth})`);
+    }
+    for (const tab of ["theory", "memo", "calc"]) {
+      await load("#cs/cache-mapping/" + tab, 300);
+      const de = D().documentElement;
+      ok(de.scrollWidth <= de.clientWidth, `300px ${tab}: 가로 스크롤 없음 (${de.scrollWidth} ≤ ${de.clientWidth})`);
+    }
+    /* 잘못된 주소 · 다른 과목 주제 */
+    await load("#cs/%");
+    ok($$(".subject-btn").length === 3, "깨진 주소(#cs/%)에도 화면 정상");
+    await load("#sec/cache-mapping/ox");
+    ok(txt("#study-body").includes("준비 중") && !$(".ox-q"), "다른 과목 주제(#sec/cache-mapping) 차단");
+    ok(localStorage.getItem("gong9_sec_v1") === null, "정보보호론 키에 엉뚱한 기록 없음");
+    await load("#cs/cache-mapping/calc", 360);
+    for (const [A, C, B, Wy] of [["64", "4", "16", "full"], ["16", "32", "128", "8"]]) {
+      const s2 = (k, v) => { const e = $(`select[data-k="${k}"]`); e.value = v; e.dispatchEvent(new Event("change")); };
+      s2("addrBits", A); s2("cacheKB", C); s2("blockB", B); s2("ways", Wy); await sleep(80);
+      const de = D().documentElement;
+      ok(de.scrollWidth <= de.clientWidth, `360px 계산기 ${A}/${C}KB/${B}B/${Wy}: 가로 스크롤 없음`);
+    }
+  } catch (e) {
+    ok(false, "예외: " + e.message + "\n" + e.stack);
+  }
+  localStorage.clear();
+  document.getElementById("out").textContent =
+    lines.join("\n") + `\n\nRESULT ${fail === 0 ? "ALL PASS" : fail + " FAIL"} (${lines.length} checks)`;
+})();
+</script>
+</body>
+</html>
