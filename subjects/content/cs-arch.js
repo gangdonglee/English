@@ -1564,7 +1564,7 @@ window.TOPICS["cs-raid"] = {
           id: "cs-raid-ox2",
           q: "RAID 5는 모든 패리티를 하나의 전용 디스크에 기록한다.",
           answer: "X",
-          exp: "RAID 5는 패리티 블록의 위치를 분산한다. 전용 패리티가 있는 블록 방식은 RAID 4다.",
+          exp: "RAID 5는 패리티 블록을 모든 디스크에 분산한다. 전용 패리티 디스크를 쓰는 것은 RAID 3(바이트 단위 분산)과 RAID 4(블록 단위 분산)이며, 이 중 블록 단위 방식이 RAID 4다.",
           source: "기출형",
         },
         {
@@ -1605,7 +1605,7 @@ window.TOPICS["cs-raid"] = {
         {
           id: "cs-raid-m1",
           title: "패리티 배치",
-          text: "RAID 4는 [[전용]], RAID 5는 [[분산]] 패리티.",
+          text: "RAID 3·4는 [[전용]] 패리티 디스크, RAID 5는 [[분산]] 패리티, RAID 6은 [[이중]] 분산 패리티.",
         },
         {
           id: "cs-raid-m2",
