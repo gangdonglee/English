@@ -1,10 +1,10 @@
-/* 컴퓨터일반 > 컴퓨터구조 > CPU 및 캐시 기억장치 > 캐시 기억장치의 사상 방식 */
+/* 컴퓨터일반 > 컴퓨터구조 > 기억장치 > 캐시 기억장치의 사상 방식 */
 window.TOPICS = window.TOPICS || {};
 window.TOPICS["cache-mapping"] = {
   id: "cache-mapping",
   title: "캐시 기억장치의 사상 방식",
   subject: "cs",
-  path: ["컴퓨터일반", "컴퓨터구조", "CPU 및 캐시 기억장치"],
+  path: ["컴퓨터일반", "컴퓨터구조", "기억장치"],
   summary: "주기억장치 블록의 저장 위치를 정하는 세 가지 사상 방식을 비교하고 주소 필드의 비트 수를 계산한다.",
   tabs: [
     {

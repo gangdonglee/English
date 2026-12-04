@@ -69,7 +69,12 @@
     await click($('.subject-btn[data-subject="cs"]'));
     ok($("#subject-eng").style.display === "none", "컴퓨터일반 선택 시 영어 화면 숨김");
     ok(txt("#subject-name") === "컴퓨터일반", "제목 과목명 변경");
-    ok(txt("#study-body").includes("컴퓨터구조") && txt("#study-body").includes("CPU 및 캐시 기억장치"), "목차 트리: 컴퓨터구조 > CPU 및 캐시 기억장치");
+    ok(txt("#study-body").includes("컴퓨터구조") && txt("#study-body").includes("기억장치"), "목차 트리: 컴퓨터구조 > 기억장치");
+    const cats = $$(".tree-cat");
+    ok(cats.length === 10, "대단원 10개 → " + cats.length);
+    ok(cats.every((d) => !d.open), "대단원 기본 접힘");
+    await click($("#tree-all"));
+    ok($$(".tree-cat").every((d) => d.open) && txt("#tree-all") === "모두 접기", "모두 펼치기");
     await click($('.tree-topic[data-topic="cache-mapping"]'));
     ok(W().location.hash === "#cs/cache-mapping/theory", "주소 해시 " + W().location.hash);
     const tabs = $$(".study-subtabs .subtab").map((b) => b.dataset.tab);
@@ -152,7 +157,28 @@
     const rec = cs.topics && cs.topics["cache-mapping"];
     ok(rec && rec.ox["cm-ox-1"].ok === true && rec.ox["cm-ox-1"].tries === 2 && rec.oxLog.tries === 3, "OX 기록 저장(시도 3회)");
     ok(rec && rec.gen.solved === 7, "계산 문제 기록 저장 7회");
-    ok(txt("#study-stats").includes("OX 진행률"), "과목 통계 바 표시");
+    ok(txt("#study-stats").includes("문제 진행률") && txt("#study-stats").includes("계산 문제"), "과목 통계 바 표시");
+
+    /* ---------- 3-1. 4지선다 · 코드 블록 (다른 주제) ---------- */
+    await load("#cs/cs-radix/quiz");
+    ok($$(".quiz-q").length >= 4 && $$(".quiz-q")[0].querySelectorAll(".ch-btn").length === 4, "4지선다 렌더(진법 변환)");
+    const q0 = $(".quiz-q"), q0id = q0.dataset.q;
+    await click(q0.querySelector('.ch-btn[data-v="0"]'));
+    const q0new = $(`.quiz-q[data-q="${q0id}"]`);
+    ok(q0new.querySelector(".explain.show") && q0new.querySelectorAll(".ch-btn:disabled").length === 4 && q0new.querySelector(".ch-btn.correct"), "4지선다 즉시 채점 + 해설");
+    await click($$(".quiz-q")[1].querySelector('.ch-btn[data-v="1"]'));
+    const csq = JSON.parse(localStorage.getItem(CS) || "{}").topics["cs-radix"];
+    ok(csq && csq.quiz && Object.keys(csq.quiz).length === 2 && csq.quizLog.tries === 2, "4지선다 기록 저장");
+    ok(txt("#quiz-sum").includes("2/"), "4지선다 진행률");
+    await click($('.subtab[data-tab="ox"]'));
+    ok($$(".ox-q").length >= 5, "다른 주제 OX 렌더");
+    await load("#cs/cs-c-lang/quiz");
+    ok($$(".code-blk").length > 0, "코드 블록 렌더(C 언어)");
+    await load("#cs");
+    ok($('.tree-topic[data-topic="cs-radix"]').classList.contains("prog"), "목차에 진행 중 표시");
+    ok(!!$("#tree-resume") && txt("#tree-resume").includes("C 언어"), "이어서 학습 버튼(최근 주제)");
+    ok(localStorage.getItem(ENG) === engSnap, "다른 주제 학습 후에도 영어 기록 그대로");
+    await load("#cs/cache-mapping/ox");
 
     /* ---------- 4. 새로고침 후 복원 ---------- */
     await load();
@@ -198,6 +224,19 @@
     ok(localStorage.getItem(ENG) === null, "영어 초기화 버튼은 영어 키만 삭제(기존 동작)");
 
     /* ---------- 8. 모바일 360px 가로 스크롤 없음 ---------- */
+    {
+      const ids = Object.keys(W().TOPICS);
+      let bad = [];
+      for (const id of ids) {
+        for (const tab of ["theory", "quiz", "ox", "memo"]) {
+          if (!W().TOPICS[id].tabs.some((t) => t.id === tab)) continue;
+          await load(`#cs/${id}/${tab}`, 360);
+          const de = D().documentElement;
+          if (de.scrollWidth > de.clientWidth) bad.push(`${id}/${tab}(${de.scrollWidth})`);
+        }
+      }
+      ok(bad.length === 0, `360px 전체 주제(${ids.length}개 × 탭) 가로 스크롤 없음` + (bad.length ? " → " + bad.join(", ") : ""));
+    }
     localStorage.clear();
     for (const tab of ["theory", "viz", "calc", "ox", "gen", "memo"]) {
       await load("#cs/cache-mapping/" + tab, 360);

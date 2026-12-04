@@ -63,15 +63,15 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
   const subjectTopics = (subject) => topicIdsOf(subject.tree).filter((id) => TOPICS[id]);
   const tabOf = (topic, type) => topic.tabs.filter((t) => t.type === type);
 
-  /* 주제 진행 요약: OX·암기·계산 */
+  /* 주제 진행 요약: 문제(OX + 4지선다)·암기·계산 */
   function topicProgress(subject, topic) {
     const rec = topicRec(subject, topic.id);
     let oxTotal = 0, oxDone = 0, oxOk = 0;
-    tabOf(topic, "ox").forEach((t) => t.items.forEach((it) => {
+    ["ox", "quiz"].forEach((kind) => tabOf(topic, kind).forEach((t) => t.items.forEach((it) => {
       oxTotal++;
-      const r = rec.ox && rec.ox[it.id];
+      const r = rec[kind] && rec[kind][it.id];
       if (r) { oxDone++; if (r.ok) oxOk++; }
-    }));
+    })));
     let memoTotal = 0, memoDone = 0;
     tabOf(topic, "memo").forEach((t) => t.cards.forEach((c) => { memoTotal++; if (rec.memo && rec.memo[c.id]) memoDone++; }));
     const gen = rec.gen || { solved: 0, correct: 0 };
@@ -107,6 +107,7 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
     if (!subject.builtin) {
       ui.last = ui.last || {};
       ui.last[subject.id] = state.topic ? { topic: state.topic, tab: state.tab } : null;
+      if (state.topic) { ui.recent = ui.recent || {}; ui.recent[subject.id] = state.topic; }
     }
     writeJSON(UI_KEY, ui);
     render();
@@ -151,9 +152,10 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
     const ids = subjectTopics(subject);
     ids.forEach((id) => { const p = topicProgress(subject, TOPICS[id]); for (const k in tot) tot[k] += p[k]; });
     el.innerHTML =
-      `<div class="stat">OX 진행률<b>${tot.oxDone} / ${tot.oxTotal}</b></div>` +
-      `<div class="stat">OX 정답률<b>${pct(tot.oxOk, tot.oxDone)}%</b></div>` +
-      `<div class="stat">계산 문제<b>${tot.genCorrect} / ${tot.genSolved}</b></div>` +
+      `<div class="stat">학습 주제<b>${ids.length}개</b></div>` +
+      `<div class="stat">문제 진행률<b>${tot.oxDone} / ${tot.oxTotal}</b></div>` +
+      `<div class="stat">정답률<b>${pct(tot.oxOk, tot.oxDone)}%</b></div>` +
+      (tot.genSolved ? `<div class="stat">계산 문제<b>${tot.genCorrect} / ${tot.genSolved}</b></div>` : "") +
       `<div class="stat">외운 카드<b>${tot.memoDone} / ${tot.memoTotal}</b></div>`;
     el.style.display = ids.length ? "" : "none";
   }
@@ -170,21 +172,57 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
         `<p class="muted">학습 콘텐츠를 준비 중이에요.<br>단원이 등록되면 이곳에 목차가 나타납니다.</p></div>`;
       return;
     }
+    ui.open = ui.open || {};
+    const openSet = new Set(ui.open[subject.id] || []);
+    const sumProg = (n) => topicIdsOf([n]).filter((id) => TOPICS[id]).reduce((a, id) => {
+      const p = topicProgress(subject, TOPICS[id]);
+      a.n++; a.total += p.oxTotal; a.done += p.oxDone; return a;
+    }, { n: 0, total: 0, done: 0 });
+    const topicLi = (id) => {
+      const t = TOPICS[id], p = topicProgress(subject, t);
+      const st = p.oxTotal && p.oxDone >= p.oxTotal ? " done" : p.oxDone ? " prog" : "";
+      const prog = p.oxTotal ? `${p.oxDone}/${p.oxTotal}` : "";
+      return `<li><button class="tree-topic${st}" data-topic="${esc(id)}"><span class="ic">📄</span>` +
+        `<span class="tt">${esc(t.title)}</span>${prog ? `<span class="tp">${prog}</span>` : ""}<span class="go">›</span></button></li>`;
+    };
     const node = (n, depth) => {
       const kids = (n.children || []).map((c) => node(c, depth + 1)).join("");
-      const tops = (n.topics || []).filter((id) => TOPICS[id]).map((id) => {
-        const t = TOPICS[id], p = topicProgress(subject, t);
-        const prog = p.oxTotal ? `OX ${p.oxDone}/${p.oxTotal}` : "";
-        return `<li><button class="tree-topic" data-topic="${esc(id)}"><span class="ic">📄</span>` +
-          `<span class="tt">${esc(t.title)}</span>${prog ? `<span class="tp">${prog}</span>` : ""}<span class="go">›</span></button></li>`;
-      }).join("");
-      return `<li class="tree-node"><div class="tree-folder d${depth}"><span class="ic">📁</span>${esc(n.name)}</div>` +
+      const tops = (n.topics || []).filter((id) => TOPICS[id]).map(topicLi).join("");
+      if (depth === 0) {
+        const s = sumProg(n);
+        return `<li class="tree-node"><details class="tree-cat" data-cat="${esc(n.name)}"${openSet.has(n.name) ? " open" : ""}>` +
+          `<summary><span class="ic">📁</span><span class="cn">${esc(n.name)}</span>` +
+          `<span class="cp">${s.n}주제 · ${pct(s.done, s.total)}%</span></summary>` +
+          `<div class="cat-bar"><div style="width:${pct(s.done, s.total)}%"></div></div>` +
+          `<ul>${kids}${tops}</ul></details></li>`;
+      }
+      return `<li class="tree-node"><div class="tree-folder d${depth}"><span class="ic">📂</span>${esc(n.name)}</div>` +
         `<ul>${kids}${tops}</ul></li>`;
     };
+    const recent = ui.recent && ui.recent[subject.id];
     body.innerHTML =
-      `<div class="card"><h2 class="study-h2">${subject.icon} ${esc(subject.name)} 학습 목차</h2>` +
+      `<div class="card"><div class="row" style="margin-bottom:12px"><h2 class="study-h2" style="margin:0">${subject.icon} ${esc(subject.name)} 학습 목차</h2>` +
+      `<div class="spacer"></div><button class="btn ghost small" id="tree-all">모두 펼치기</button></div>` +
+      (recent && TOPICS[recent] && ids.includes(recent)
+        ? `<button class="btn resume-btn" id="tree-resume">이어서 학습 ▶ <span>${esc(TOPICS[recent].title)}</span></button>` : "") +
       `<ul class="tree">${subject.tree.map((n) => node(n, 0)).join("")}</ul></div>`;
     qsa(".tree-topic", body).forEach((b) => (b.onclick = () => { go(subject.id, b.dataset.topic); window.scrollTo(0, 0); }));
+    const saveOpen = () => {
+      ui.open[subject.id] = qsa(".tree-cat", body).filter((d) => d.open).map((d) => d.dataset.cat);
+      writeJSON(UI_KEY, ui);
+    };
+    qsa(".tree-cat", body).forEach((d) => d.addEventListener("toggle", saveOpen));
+    const allBtn = qs("#tree-all", body);
+    const syncAll = () => { allBtn.textContent = qsa(".tree-cat", body).every((d) => d.open) ? "모두 접기" : "모두 펼치기"; };
+    syncAll();
+    allBtn.onclick = () => {
+      const open = !qsa(".tree-cat", body).every((d) => d.open);
+      qsa(".tree-cat", body).forEach((d) => (d.open = open));
+      saveOpen(); syncAll();
+    };
+    qsa(".tree-cat", body).forEach((d) => d.addEventListener("toggle", syncAll));
+    const rb = qs("#tree-resume", body);
+    if (rb) rb.onclick = () => { go(subject.id, recent); window.scrollTo(0, 0); };
   }
 
   /* ---------- 주제 화면 ---------- */
@@ -222,6 +260,12 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
       `<span class="addr-f ${FIELD_CLASS[f] || ""}">${esc(f)}</span>`).join("")}</div>`;
   }
 
+  const LANG = { c: "C", python: "Python", sql: "SQL", text: "" };
+  function codeBlock(code, lang) {
+    const label = LANG[lang] != null ? LANG[lang] : (lang || "");
+    return `<div class="code-blk">${label ? `<span class="code-lang">${esc(label)}</span>` : ""}<pre><code>${esc(code)}</code></pre></div>`;
+  }
+
   function renderTheory(el, tab) {
     el.innerHTML = tab.sections.map((s) => {
       if (s.kind === "concept") {
@@ -240,6 +284,10 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
           `<tbody>${s.rows.map((r) => `<tr>${r.map((c, i) => i === 0 ? `<th>${fmt(c)}</th>` : `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` +
           (s.note ? `<p class="table-note">※ ${fmt(s.note)}</p>` : "") + `</section>`;
       }
+      if (s.kind === "code") {
+        return `<section class="concept"><h3>${fmt(s.title)}</h3>${codeBlock(s.code, s.lang)}` +
+          (s.note ? `<p class="table-note">※ ${fmt(s.note)}</p>` : "") + `</section>`;
+      }
       if (s.kind === "tip") {
         return `<section class="concept tip"><h3>💡 ${fmt(s.title)}</h3>` +
           `<ul class="pts">${(s.points || []).map((p) => `<li>${fmt(p)}</li>`).join("")}</ul></section>`;
@@ -248,82 +296,110 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
     }).join("");
   }
 
-  /* ----- OX 문제: 즉시 채점 · 정답률 · 진행률 · 오답만/전체 다시 풀기 ----- */
-  function renderOX(el, tab, ctx) {
+  /* ----- 문제 풀이 (OX · 4지선다 공통): 즉시 채점 · 정답률 · 진행률 · 오답만/전체 다시 풀기 ----- */
+  const CIRC = ["①", "②", "③", "④"];
+  function renderChoice(el, tab, ctx, kind) {
+    const isOX = kind === "ox";
     const rec = ctx.rec;
-    rec.ox = rec.ox || {};
-    rec.oxLog = { tries: num(rec.oxLog && rec.oxLog.tries), correct: num(rec.oxLog && rec.oxLog.correct) };
+    rec[kind] = rec[kind] && typeof rec[kind] === "object" ? rec[kind] : {};
+    const store = rec[kind];
+    const logKey = kind + "Log";
+    rec[logKey] = { tries: num(rec[logKey] && rec[logKey].tries), correct: num(rec[logKey] && rec[logKey].correct) };
+    const log = rec[logKey];
     const items = tab.items;
     const byId = Object.fromEntries(items.map((it, i) => [it.id, { ...it, n: i + 1 }]));
+    const ansOf = (id) => String(byId[id].answer);
+    const valid = (id, v) => (isOX ? ["O", "X"] : ["0", "1", "2", "3"]).includes(v);
     let round = items.map((it) => it.id);
     let answers = {};
-    round.forEach((id) => { if (rec.ox[id]) answers[id] = rec.ox[id].pick; });   // 저장된 풀이 복원
+    round.forEach((id) => { const r = store[id]; if (r && valid(id, String(r.pick))) answers[id] = String(r.pick); });   // 저장된 풀이 복원
     let notice = "";
 
     function summaryHTML() {
-      const done = items.filter((it) => rec.ox[it.id]).length;
-      const ok = items.filter((it) => rec.ox[it.id] && rec.ox[it.id].ok).length;
+      const done = items.filter((it) => store[it.id]).length;
+      const ok = items.filter((it) => store[it.id] && store[it.id].ok).length;
       const wrong = done - ok;
-      const inRound = round.filter((id) => answers[id]).length;
-      const roundOk = round.filter((id) => answers[id] && answers[id] === byId[id].answer).length;
+      const inRound = round.filter((id) => answers[id] != null).length;
+      const roundOk = round.filter((id) => answers[id] != null && answers[id] === ansOf(id)).length;
       return `<div class="mini-stats">` +
         `<div><span>학습 진행률</span><b>${done}/${items.length}</b></div>` +
         `<div><span>정답률</span><b>${pct(ok, done)}%</b></div>` +
         `<div><span>틀린 문제</span><b class="${wrong ? "bad" : ""}">${wrong}</b></div>` +
-        `<div><span>누적 풀이</span><b>${rec.oxLog.tries}회 · ${pct(rec.oxLog.correct, rec.oxLog.tries)}%</b></div></div>` +
+        `<div><span>누적 풀이</span><b>${log.tries}회 · ${pct(log.correct, log.tries)}%</b></div></div>` +
         `<div class="progressbar" style="margin:12px 0 6px"><div style="width:${pct(inRound, round.length)}%"></div></div>` +
         `<div class="row" style="margin-bottom:4px"><span class="muted small-t">이번 회차 ${inRound}/${round.length} 응답 · ${roundOk}개 정답</span>` +
         `<div class="spacer"></div>` +
-        `<button class="btn ghost small" id="ox-wrong">오답만 다시 풀기</button>` +
-        `<button class="btn ghost small" id="ox-all">전체 다시 풀기</button></div>` +
+        `<button class="btn ghost small" id="${kind}-wrong">오답만 다시 풀기</button>` +
+        `<button class="btn ghost small" id="${kind}-all">전체 다시 풀기</button></div>` +
         (notice ? `<p class="notice">${esc(notice)}</p>` : "");
     }
 
     function itemHTML(id) {
-      const it = byId[id], a = answers[id], done = !!a, ok = a === it.answer;
-      const btn = (v) => {
-        let cls = "ox-btn";
-        if (done) { if (v === it.answer) cls += " correct"; else if (v === a) cls += " wrong"; }
-        return `<button class="${cls}" data-id="${esc(id)}" data-v="${v}" ${done ? "disabled" : ""}>${v === "O" ? "⭕ O" : "❌ X"}</button>`;
-      };
-      return `<div class="exam-q ox-q${done ? (ok ? " correct-q" : " wrong-q") : ""}" data-q="${esc(id)}">` +
-        `<div class="q-head"><span class="qno">OX ${it.n}</span><span class="src-badge">${esc(it.source || "기출형")}</span>` +
+      const it = byId[id], a = answers[id], done = a != null, right = ansOf(id), ok = a === right;
+      let opts;
+      if (isOX) {
+        const btn = (v) => {
+          let cls = "ox-btn";
+          if (done) { if (v === right) cls += " correct"; else if (v === a) cls += " wrong"; }
+          return `<button class="${cls}" data-id="${esc(id)}" data-v="${v}" ${done ? "disabled" : ""}>${v === "O" ? "⭕ O" : "❌ X"}</button>`;
+        };
+        opts = `<div class="ox-btns">${btn("O")}${btn("X")}</div>`;
+      } else {
+        opts = `<div class="options">${it.options.map((o, i) => {
+          const v = String(i);
+          let cls = "option ch-btn";
+          if (done) { if (v === right) cls += " correct"; else if (v === a) cls += " wrong"; }
+          return `<button class="${cls}" data-id="${esc(id)}" data-v="${v}" ${done ? "disabled" : ""}><span class="num">${CIRC[i]}</span><span>${fmt(o)}</span></button>`;
+        }).join("")}</div>`;
+      }
+      const label = isOX ? `정답 ${right}` : `정답 ${CIRC[+right]}`;
+      return `<div class="exam-q ${kind}-q${done ? (ok ? " correct-q" : " wrong-q") : ""}" data-q="${esc(id)}">` +
+        `<div class="q-head"><span class="qno">${isOX ? "OX" : "문"} ${it.n}</span><span class="src-badge">${esc(it.source || "기출형")}</span>` +
         (done ? `<span class="badge ${ok ? "ok" : "no"}">${ok ? "정답" : "오답"}</span>` : "") + `</div>` +
-        `<div class="qbody">${fmt(it.q)}</div>` +
-        `<div class="ox-btns">${btn("O")}${btn("X")}</div>` +
-        `<div class="explain${done ? " show" : ""}"><span class="label">정답 ${it.answer}</span>${fmt(it.exp)}</div></div>`;
+        `<div class="qbody">${fmt(it.q)}</div>` + (it.code ? codeBlock(it.code, it.lang || "text") : "") +
+        opts +
+        `<div class="explain${done ? " show" : ""}"><span class="label">${label}</span>${fmt(it.exp)}</div></div>`;
     }
 
+    function bindItems(root) {
+      qsa(isOX ? ".ox-btn" : ".ch-btn", root).forEach((b) => (b.onclick = () => answer(b.dataset.id, b.dataset.v)));
+    }
     function draw() {
-      el.innerHTML = `<div id="ox-sum">${summaryHTML()}</div><div class="ox-list">${round.map(itemHTML).join("")}</div>`;
+      el.innerHTML = `<div id="${kind}-sum">${summaryHTML()}</div><div class="ox-list">${round.map(itemHTML).join("")}</div>`;
       bindSummary();
-      qsa(".ox-btn", el).forEach((b) => (b.onclick = () => answer(b.dataset.id, b.dataset.v)));
+      bindItems(el);
     }
     function bindSummary() {
-      qs("#ox-wrong", el).onclick = () => {
-        const wrong = items.filter((it) => rec.ox[it.id] && !rec.ox[it.id].ok).map((it) => it.id);
+      qs(`#${kind}-wrong`, el).onclick = () => {
+        const wrong = items.filter((it) => store[it.id] && !store[it.id].ok).map((it) => it.id);
         if (!wrong.length) { notice = "틀린 문제가 없어요. 👍 전체 다시 풀기로 복습해 보세요."; refreshSummary(); return; }
         notice = ""; round = wrong; answers = {}; draw();
       };
-      qs("#ox-all", el).onclick = () => { notice = ""; round = items.map((it) => it.id); answers = {}; draw(); };
+      qs(`#${kind}-all`, el).onclick = () => { notice = ""; round = items.map((it) => it.id); answers = {}; draw(); };
     }
-    function refreshSummary() { qs("#ox-sum", el).innerHTML = summaryHTML(); bindSummary(); }
+    function refreshSummary() { qs(`#${kind}-sum`, el).innerHTML = summaryHTML(); bindSummary(); }
 
     function answer(id, v) {
-      if (answers[id]) return;
+      if (answers[id] != null || !byId[id] || !valid(id, v)) return;
       answers[id] = v;
-      const ok = v === byId[id].answer;
-      const prev = rec.ox[id] || {};
-      rec.ox[id] = { pick: v, ok, at: Date.now(), tries: num(prev.tries) + 1, correct: num(prev.correct) + (ok ? 1 : 0) };
-      rec.oxLog.tries++; if (ok) rec.oxLog.correct++;
+      const ok = v === ansOf(id);
+      const prev = store[id] || {};
+      store[id] = { pick: v, ok, at: Date.now(), tries: num(prev.tries) + 1, correct: num(prev.correct) + (ok ? 1 : 0) };
+      log.tries++; if (ok) log.correct++;
       ctx.save();
       notice = "";
-      const card = qs(`.ox-q[data-q="${CSS.escape(id)}"]`, el);
-      card.outerHTML = itemHTML(id);
+      const card = qs(`.${kind}-q[data-q="${CSS.escape(id)}"]`, el);
+      const tmp = document.createElement("div");
+      tmp.innerHTML = itemHTML(id);
+      const fresh = tmp.firstElementChild;
+      card.replaceWith(fresh);
+      bindItems(fresh);
       refreshSummary();
     }
     draw();
   }
+  const renderOX = (el, tab, ctx) => renderChoice(el, tab, ctx, "ox");
+  const renderQuiz = (el, tab, ctx) => renderChoice(el, tab, ctx, "quiz");
 
   /* ----- 빈칸 암기 카드 ----- */
   function renderMemo(el, tab, ctx) {
@@ -356,14 +432,14 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
     }));
   }
 
-  const RENDERERS = { theory: renderTheory, ox: renderOX, memo: renderMemo };
+  const RENDERERS = { theory: renderTheory, ox: renderOX, quiz: renderQuiz, memo: renderMemo };
 
   /* ---------- 과목 기록 초기화 (해당 과목 키만 삭제) ---------- */
   function bindReset() {
     qs("#study-reset").onclick = () => {
       const subject = subjectById(state.subject);
       if (!subject || subject.builtin) return;
-      if (!confirm(`${subject.name} 학습 기록(OX·계산 문제·암기 카드)을 초기화할까요?\n영어 등 다른 과목 기록은 그대로 유지됩니다.`)) return;
+      if (!confirm(`${subject.name} 학습 기록(문제 풀이·계산 문제·암기 카드)을 초기화할까요?\n영어 등 다른 과목 기록은 그대로 유지됩니다.`)) return;
       localStorage.removeItem(subject.storeKey);
       delete stores[subject.id];
       render();

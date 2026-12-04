@@ -189,6 +189,30 @@ sub, sup { font-size: .72em; line-height: 0; }
 .opt-why .bad { border-left: 3px solid var(--bad); }
 #gen-q .qbody { font-size: 15.5px; }
 
+/* ---------- 목차: 대단원 ---------- */
+.tree-cat { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; }
+.tree-cat > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 14px 6px; font-weight: 800; font-size: 16px; }
+.tree-cat > summary::-webkit-details-marker { display: none; }
+.tree-cat > summary::after { content: "+"; color: var(--primary); font-size: 20px; margin-left: 4px; }
+.tree-cat[open] > summary::after { content: "−"; }
+.tree-cat .cn { flex: 1; }
+.tree-cat .cp { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.cat-bar { height: 4px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 0 14px 10px; }
+.cat-bar > div { height: 100%; background: var(--good); }
+.tree-cat > ul { margin: 0 10px 10px; padding-left: 8px; }
+.tree-cat .tree-topic { background: var(--card); }
+.tree-topic.done { border-color: var(--good); }
+.tree-topic.done .tp { color: var(--good); }
+.tree-topic.prog .tp { color: var(--warn); }
+.resume-btn { width: 100%; margin-bottom: 12px; text-align: left; display: flex; gap: 8px; align-items: center; }
+.resume-btn span { font-weight: 500; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 코드 블록 ---------- */
+.code-blk { position: relative; background: #0b1220; border: 1px solid var(--border); border-radius: 10px; margin: 8px 0 12px; }
+.code-blk pre { margin: 0; padding: 12px 12px; overflow-x: auto; font-family: Consolas, "D2Coding", "Courier New", monospace; font-size: 13px; line-height: 1.55; color: #dbe4f0; tab-size: 2; }
+.code-lang { position: absolute; top: 4px; right: 8px; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.exam-q .code-blk { margin-top: -6px; }
+
 /* ---------- 반응형 ---------- */
 @media (max-width: 640px) {
   .calc-form { grid-template-columns: repeat(2, 1fr); }
@@ -207,3 +231,6 @@ sub, sup { font-size: .72em; line-height: 0; }
   .mini-stats.six { grid-template-columns: repeat(2, 1fr); }
   .blk-pick { gap: 4px; }
 }
+
+/* 긴 IPv6 주소·식별자 등 끊을 곳 없는 문자열이 좁은 화면에서 넘치지 않도록 */
+#study-body .ox-q, #study-body .quiz-q, #study-body .option, #study-body .memo-text, #study-body .tip { overflow-wrap: anywhere; }
