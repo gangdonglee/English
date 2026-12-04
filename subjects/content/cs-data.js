@@ -3,7 +3,7 @@ window.TOPICS = window.TOPICS || {};
 
 window.TOPICS["cs-info-class"] = {
   "id": "cs-info-class",
-  "title": "정보처리 방식과 컴퓨터 분류",
+  "title": "정보처리 방식과 컴퓨터 분류(Computer Classification)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -25,27 +25,27 @@ window.TOPICS["cs-info-class"] = {
           ],
           "rows": [
             [
-              "일괄처리",
+              "일괄처리(Batch Processing)",
               "작업을 모아 처리"
             ],
             [
-              "온라인 실시간",
+              "온라인 실시간(Online Real-Time Processing)",
               "기한 내 응답"
             ],
             [
-              "시분할",
+              "시분할(Time Sharing)",
               "시간 조각 배분"
             ],
             [
-              "다중프로그래밍",
+              "다중프로그래밍(Multiprogramming)",
               "대기 중 작업 교대"
             ],
             [
-              "다중처리",
+              "다중처리(Multiprocessing)",
               "여러 처리기 사용"
             ],
             [
-              "분산처리",
+              "분산처리(Distributed Processing)",
               "연결된 컴퓨터 협력"
             ]
           ]
@@ -54,8 +54,8 @@ window.TOPICS["cs-info-class"] = {
           "kind": "concept",
           "title": "처리 방식의 목적",
           "points": [
-            "일괄처리는 급여 정산처럼 모아 둔 작업에 알맞다. 온라인은 단말이 시스템에 연결된 상태를 뜻하며 실시간의 기준은 요구된 시간 한계다.",
-            "다중프로그래밍은 한 작업이 입출력을 기다릴 때 다른 작업을 실행해 CPU 이용률을 높인다. 시분할은 짧은 시간 할당으로 여러 사용자에게 대화형 응답을 제공한다."
+            "일괄처리(Batch Processing)는 급여 정산처럼 모아 둔 작업에 알맞다. 온라인(Online)은 단말이 시스템에 연결된 상태를 뜻하며 실시간(Real Time)의 기준은 요구된 시간 한계다.",
+            "다중프로그래밍(Multiprogramming)은 한 작업이 입출력(Input/Output)을 기다릴 때 다른 작업을 실행해 CPU 이용률을 높인다. 시분할(Time Sharing)은 짧은 시간 할당으로 여러 사용자에게 대화형 응답을 제공한다."
           ]
         },
         {
@@ -67,15 +67,15 @@ window.TOPICS["cs-info-class"] = {
           ],
           "rows": [
             [
-              "아날로그",
+              "아날로그(Analog)",
               "연속 물리량"
             ],
             [
-              "디지털",
+              "디지털(Digital)",
               "이산 값"
             ],
             [
-              "하이브리드",
+              "하이브리드(Hybrid)",
               "연속·이산 결합"
             ]
           ]
@@ -84,16 +84,16 @@ window.TOPICS["cs-info-class"] = {
           "kind": "concept",
           "title": "자료 단위",
           "points": [
-            "비트는 이진 한 자리다. 4비트는 니블, 8비트는 바이트다. 워드는 처리기의 기본 처리 단위로 길이는 구조에 따라 달라진다.",
-            "필드는 개별 속성, 레코드는 관련 필드의 묶음, 파일은 관련 레코드의 집합이다. 데이터베이스는 관련 자료를 구조화하여 통합 관리하는 집합이다."
+            "비트(Bit)는 이진 한 자리다. 4비트는 니블(Nibble), 8비트는 바이트(Byte)다. 워드(Word)는 처리기의 기본 처리 단위로 길이는 구조에 따라 달라진다.",
+            "필드(Field)는 개별 속성, 레코드(Record)는 관련 필드의 묶음, 파일(File)은 관련 레코드의 집합이다. 데이터베이스(Database)는 관련 자료를 구조화하여 통합 관리하는 집합이다."
           ]
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "시분할과 다중프로그래밍은 CPU가 하나여도 가능하다. 여러 처리기가 실제로 동시에 작업하면 다중처리에 해당한다.",
-            "온라인 연결 자체는 실시간 응답을 보장하지 않는다."
+            "시분할(Time Sharing)과 다중프로그래밍(Multiprogramming)은 CPU가 하나여도 가능하다. 여러 처리기가 실제로 동시에 작업하면 다중처리(Multiprocessing)에 해당한다.",
+            "온라인(Online) 연결 자체는 실시간 응답(Real-Time Response)을 보장하지 않는다."
           ]
         }
       ]
@@ -251,7 +251,7 @@ window.TOPICS["cs-info-class"] = {
 
 window.TOPICS["cs-radix"] = {
   "id": "cs-radix",
-  "title": "진법과 진법 변환",
+  "title": "진법과 진법 변환(Base Conversion)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -266,41 +266,41 @@ window.TOPICS["cs-radix"] = {
       "sections": [
         {
           "kind": "concept",
-          "title": "자리값으로 십진 변환",
+          "title": "자리값(Place Value)으로 십진(Decimal) 변환",
           "points": [
             "b진수는 각 자리 숫자에 b의 거듭제곱을 곱해 더한다. 소수점 바로 왼쪽은 지수 0, 바로 오른쪽은 지수 −1이다.",
-            "16진법의 A~F는 십진수 10~15다. 2D.A_{16} = 2 × 16 + 13 + 10/16 = 45.625_{10}."
+            "16진법(Hexadecimal)의 A~F는 십진수 10~15다. 2D.A_{16} = 2 × 16 + 13 + 10/16 = 45.625_{10}."
           ]
         },
         {
           "kind": "concept",
           "title": "십진수를 다른 진법으로",
           "points": [
-            "정수부는 목표 진법의 밑으로 반복 나눠 나머지를 역순으로 읽는다. 소수부는 밑을 반복해서 곱하고 정수 부분을 발생 순서대로 읽는다.",
+            "정수부(Integer Part)는 목표 진법의 밑으로 반복 나눠 나머지를 역순으로 읽는다. 소수부(Fractional Part)는 밑을 반복해서 곱하고 정수 부분을 발생 순서대로 읽는다.",
             "0.625에 2를 곱하면 1.25, 남은 0.25에 2를 곱하면 0.5, 남은 0.5에 2를 곱하면 1.0이다. 소수부는 .101_{2}다."
           ]
         },
         {
           "kind": "code",
-          "title": "그룹핑",
+          "title": "그룹핑(Grouping)",
           "lang": "text",
           "code": "2진수      101101.101\n8진 묶음   101 101 . 101\n8진수      55.5\n16진 묶음  0010 1101 . 1010\n16진수     2D.A",
-          "note": "소수점 기준으로 정수부는 왼쪽, 소수부는 오른쪽을 향해 각각 3비트 또는 4비트씩 묶는다. 모자라는 자리는 각 바깥쪽에 0을 붙인다."
+          "note": "소수점(Radix Point) 기준으로 정수부(Integer Part)는 왼쪽, 소수부(Fractional Part)는 오른쪽을 향해 각각 3비트 또는 4비트씩 묶는다. 모자라는 자리는 각 바깥쪽에 0을 붙인다."
         },
         {
           "kind": "concept",
-          "title": "유한소수와 순환소수",
+          "title": "유한소수(Terminating Decimal)와 순환소수(Repeating Decimal)",
           "points": [
             "기약분수의 분모가 목표 진법 밑의 거듭제곱을 나누면 유한소수다. 2·8·16진법에서는 분모가 2의 거듭제곱이면 된다.",
-            "0.1_{10} = 1/10의 분모에는 5가 있으므로 2진법에서 .0 뒤에 0011이 반복된다."
+            "0.1_{10} = 1/10의 분모에는 5가 있으므로 2진법(Binary)에서 .0 뒤에 0011이 반복된다."
           ]
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "정수부와 소수부의 변환 결과를 읽는 순서가 서로 다르다.",
-            "8진수와 16진수를 변환할 때 이진수로 풀어 소수점부터 다시 묶는다."
+            "정수부(Integer Part)와 소수부(Fractional Part)의 변환 결과를 읽는 순서가 서로 다르다.",
+            "8진수(Octal)와 16진수(Hexadecimal)를 변환할 때 이진수(Binary)로 풀어 소수점부터 다시 묶는다."
           ]
         }
       ]
@@ -471,7 +471,7 @@ window.TOPICS["cs-radix"] = {
 
 window.TOPICS["cs-codes"] = {
   "id": "cs-codes",
-  "title": "코드",
+  "title": "코드(Code)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -494,17 +494,17 @@ window.TOPICS["cs-codes"] = {
           ],
           "rows": [
             [
-              "8421 BCD",
-              "가중치",
+              "8421 BCD(Binary-Coded Decimal)",
+              "가중치(Weighted)",
               "십진 자리별 변환"
             ],
             [
-              "3초과",
-              "비가중치",
+              "3초과(Excess-3)",
+              "비가중치(Nonweighted)",
               "십진 숫자에 3 가산"
             ],
             [
-              "그레이",
+              "그레이(Gray Code)",
               "비가중치",
               "인접 코드 1비트 차"
             ]
@@ -513,31 +513,31 @@ window.TOPICS["cs-codes"] = {
         },
         {
           "kind": "concept",
-          "title": "자기보수와 그레이 변환",
+          "title": "자기보수(Self-Complementing)와 그레이(Gray Code) 변환",
           "points": [
-            "3초과 코드는 네 비트를 반전하면 해당 십진 숫자의 9의 보수 코드가 된다. 5의 코드 1000을 반전하면 4의 코드 0111이다.",
-            "이진수에서 그레이로 바꿀 때 최상위 비트는 유지하고 나머지는 원래 이진수의 인접 비트를 XOR한다. 역변환은 구한 이진 비트와 다음 그레이 비트를 XOR한다."
+            "3초과 코드(Excess-3 Code)는 네 비트를 반전하면 해당 십진 숫자의 9의 보수(Nines' Complement) 코드가 된다. 5의 코드 1000을 반전하면 4의 코드 0111이다.",
+            "이진수에서 그레이로 바꿀 때 최상위 비트(Most Significant Bit)는 유지하고 나머지는 원래 이진수의 인접 비트를 XOR한다. 역변환은 구한 이진 비트와 다음 그레이 비트를 XOR한다."
           ]
         },
         {
           "kind": "concept",
-          "title": "패리티",
+          "title": "패리티(Parity)",
           "points": [
-            "짝수 패리티는 검사 비트까지 포함해 1의 개수가 짝수가 되도록 맞춘다. 홀수 패리티는 홀수로 맞춘다.",
+            "짝수 패리티(Even Parity)는 검사 비트까지 포함해 1의 개수가 짝수가 되도록 맞춘다. 홀수 패리티(Odd Parity)는 홀수로 맞춘다.",
             "단일 패리티는 홀수 개의 비트 반전을 검출한다. 짝수 개가 반전되면 검출하지 못하며 오류 위치는 알 수 없다."
           ]
         },
         {
           "kind": "concept",
-          "title": "해밍 코드",
+          "title": "해밍 코드(Hamming Code)",
           "points": [
-            "데이터 m비트, 검사 p비트라면 오류 없음과 각 단일 오류 위치를 구별해야 하므로 2^{p} ≥ m + p + 1을 만족하는 최소 p를 고른다.",
-            "위치를 1부터 세고 1, 2, 4, 8 등 2의 거듭제곱 위치에 검사 비트를 둔다. 실패한 검사 위치의 XOR은 단일 오류 위치가 된다. 예를 들어 2와 4 검사만 실패하면 위치 6이다."
+            "데이터 m비트, 검사 p비트라면 오류 없음과 각 단일 오류(Single-Bit Error) 위치를 구별해야 하므로 2^{p} ≥ m + p + 1을 만족하는 최소 p를 고른다.",
+            "위치를 1부터 세고 1, 2, 4, 8 등 2의 거듭제곱 위치에 검사 비트(Check Bit)를 둔다. 실패한 검사 위치의 XOR은 단일 오류 위치가 된다. 예를 들어 2와 4 검사만 실패하면 위치 6이다."
           ]
         },
         {
           "kind": "table",
-          "title": "문자 코드",
+          "title": "문자 코드(Character Code)",
           "columns": [
             "종류",
             "길이·특징"
@@ -556,12 +556,12 @@ window.TOPICS["cs-codes"] = {
               "IBM 계열, 8비트"
             ],
             [
-              "유니코드",
-              "문자에 코드점 부여"
+              "유니코드(Unicode)",
+              "문자에 코드점(Code Point) 부여"
             ],
             [
               "UTF-8",
-              "1~4바이트 인코딩"
+              "1~4바이트 인코딩(Encoding)"
             ]
           ],
           "note": "확장 ASCII는 여러 코드 페이지를 가리킨다. UTF-8의 첫 128개 코드는 ASCII와 바이트 값이 같다."
@@ -571,7 +571,7 @@ window.TOPICS["cs-codes"] = {
           "title": "시험 포인트",
           "points": [
             "십진수 전체를 이진수로 바꾸는 것과 십진 숫자를 자리별로 BCD 변환하는 것은 다르다.",
-            "기본 해밍 코드는 단일 비트 정정이 목적이다. 단일 정정과 이중 오류 검출을 함께 하려면 전체 패리티를 추가한 확장 해밍 코드를 쓴다."
+            "기본 해밍 코드(Hamming Code)는 단일 비트 정정(Single-Bit Correction)이 목적이다. 단일 정정과 이중 오류 검출(Double-Bit Error Detection)을 함께 하려면 전체 패리티(Overall Parity)를 추가한 확장 해밍 코드(Extended Hamming Code)를 쓴다."
           ]
         }
       ]
@@ -729,7 +729,7 @@ window.TOPICS["cs-codes"] = {
 
 window.TOPICS["cs-fixed-point"] = {
   "id": "cs-fixed-point",
-  "title": "고정소수점 표현",
+  "title": "고정소수점(Fixed Point) 표현",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -744,10 +744,10 @@ window.TOPICS["cs-fixed-point"] = {
       "sections": [
         {
           "kind": "concept",
-          "title": "고정소수점과 부호",
+          "title": "고정소수점(Fixed Point)과 부호",
           "points": [
             "소수점 위치를 미리 정해 비트열을 해석한다. 아래 범위는 소수 비트가 없는 정수 표현을 기준으로 하며 소수 비트가 f개면 값에 2^{−f}를 곱한다.",
-            "부호-크기는 최상위 비트로 부호를 표시한다. 1의 보수는 양수 비트를 모두 반전한다. 2의 보수는 반전한 패턴에 1을 더하고 n비트만 남긴다."
+            "부호-크기(Sign-Magnitude)는 최상위 비트(Most Significant Bit)로 부호를 표시한다. 1의 보수(Ones' Complement)는 양수 비트를 모두 반전한다. 2의 보수(Two's Complement)는 반전한 패턴에 1을 더하고 n비트만 남긴다."
           ]
         },
         {
@@ -761,25 +761,25 @@ window.TOPICS["cs-fixed-point"] = {
           ],
           "rows": [
             [
-              "부호 없음",
+              "부호 없음(Unsigned)",
               "0",
               "2^{n} − 1",
               "1개"
             ],
             [
-              "부호-크기",
+              "부호-크기(Sign-Magnitude)",
               "−(2^{n−1} − 1)",
               "2^{n−1} − 1",
               "2개"
             ],
             [
-              "1의 보수",
+              "1의 보수(Ones' Complement)",
               "−(2^{n−1} − 1)",
               "2^{n−1} − 1",
               "2개"
             ],
             [
-              "2의 보수",
+              "2의 보수(Two's Complement)",
               "−2^{n−1}",
               "2^{n−1} − 1",
               "1개"
@@ -791,21 +791,21 @@ window.TOPICS["cs-fixed-point"] = {
           "title": "8비트에서 −37 표현",
           "lang": "text",
           "code": " +37  00100101\n반전  11011010\n + 1  11011011",
-          "note": "2의 보수에서 최상위 비트의 자리값은 −2^{n−1}이다."
+          "note": "2의 보수(Two's Complement)에서 최상위 비트(Most Significant Bit)의 자리값은 −2^{n−1}이다."
         },
         {
           "kind": "concept",
-          "title": "오버플로와 시프트",
+          "title": "오버플로(Overflow)와 시프트(Shift)",
           "points": [
-            "2의 보수 덧셈은 같은 부호끼리 더한 결과의 부호가 뒤집힐 때 오버플로다. 최상위 자리로 들어가는 캐리와 밖으로 나오는 캐리가 다르면 같은 판정이다.",
-            "논리 시프트는 빈 자리에 0을 채운다. 산술 오른쪽 시프트는 부호 비트를 복제한다. 2의 보수에서 산술 왼쪽 시프트는 논리 왼쪽 시프트와 같은 비트 이동이며 부호 있는 표현의 범위를 넘을 수 있다."
+            "2의 보수(Two's Complement) 덧셈은 같은 부호끼리 더한 결과의 부호가 뒤집힐 때 오버플로다. 최상위 자리로 들어가는 캐리(Carry)와 밖으로 나오는 캐리가 다르면 같은 판정이다.",
+            "논리 시프트(Logical Shift)는 빈 자리에 0을 채운다. 산술 오른쪽 시프트(Arithmetic Right Shift)는 부호 비트(Sign Bit)를 복제한다. 2의 보수에서 산술 왼쪽 시프트(Arithmetic Left Shift)는 논리 왼쪽 시프트(Logical Left Shift)와 같은 비트 이동이며 부호 있는 표현의 범위를 넘을 수 있다."
           ]
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "부호 없는 덧셈은 최상위 자리 밖 캐리로 오버플로를 판단한다. 2의 보수에서는 그 캐리 하나만으로 판정할 수 없다.",
+            "부호 없는 덧셈은 최상위 자리 밖 캐리(Carry)로 오버플로(Overflow)를 판단한다. 2의 보수(Two's Complement)에서는 그 캐리 하나만으로 판정할 수 없다.",
             "2의 보수 최솟값을 같은 폭에서 부호 반전하면 원래 비트열이 나온다. 양의 대응값이 범위에 없다."
           ]
         }
@@ -964,7 +964,7 @@ window.TOPICS["cs-fixed-point"] = {
 
 window.TOPICS["cs-floating-point"] = {
   "id": "cs-floating-point",
-  "title": "부동소수점 표현",
+  "title": "부동소수점(Floating Point) 표현",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -982,47 +982,47 @@ window.TOPICS["cs-floating-point"] = {
           "title": "IEEE 754 기본 형식",
           "columns": [
             "형식",
-            "부호·지수·분수",
-            "바이어스",
+            "부호·지수·분수(Sign, Exponent, Fraction)",
+            "바이어스(Bias)",
             "유효 비트"
           ],
           "rows": [
             [
-              "단정도",
+              "단정도(Single Precision)",
               "1·8·23",
               "127",
               "24"
             ],
             [
-              "배정도",
+              "배정도(Double Precision)",
               "1·11·52",
               "1023",
               "53"
             ]
           ],
-          "note": "유효 비트 수는 정규수의 숨은 첫 비트 1을 포함한다."
+          "note": "유효 비트 수는 정규수(Normal Number)의 숨은 첫 비트 1을 포함한다."
         },
         {
           "kind": "concept",
-          "title": "정규화와 값",
+          "title": "정규화(Normalization)와 값",
           "points": [
-            "0이 아닌 이진수의 크기를 1.f × 2^{e} 꼴로 정규화한다. 정규수는 선행 1을 생략해 분수부 f를 저장하고 지수 필드 E에는 e + 바이어스를 저장한다.",
+            "0이 아닌 이진수의 크기를 1.f × 2^{e} 꼴로 정규화한다. 정규수(Normal Number)는 선행 1을 생략해 분수부(Fraction) f를 저장하고 지수 필드(Exponent Field) E에는 e + 바이어스(Bias)를 저장한다.",
             "정규수의 값은 (−1)^{s} × (1 + f) × 2^{E−bias}다. 여기서 f는 저장된 분수부를 이진 소수로 해석한 값이다."
           ]
         },
         {
           "kind": "code",
-          "title": "−13.25의 단정도 변환",
+          "title": "−13.25의 단정도(Single Precision) 변환",
           "lang": "text",
           "code": "13.25 = 1101.01 (2진)\n정규화 = 1.10101 × 2^3\n부호 = 1, 지수 = 127 + 3 = 130\n지수 비트 = 10000010\n분수 비트 = 10101000000000000000000",
           "note": "부호와 지수, 분수 비트를 이어 붙이면 16진수 C1540000이 된다."
         },
         {
           "kind": "table",
-          "title": "예약 지수와 특수값",
+          "title": "예약 지수(Reserved Exponent)와 특수값",
           "columns": [
             "지수",
-            "분수부",
+            "분수부(Fraction)",
             "의미"
           ],
           "rows": [
@@ -1034,7 +1034,7 @@ window.TOPICS["cs-floating-point"] = {
             [
               "모두 0",
               "0 아님",
-              "비정규수"
+              "비정규수(Subnormal Number)"
             ],
             [
               "모두 1",
@@ -1047,22 +1047,22 @@ window.TOPICS["cs-floating-point"] = {
               "NaN"
             ]
           ],
-          "note": "비정규수는 숨은 1 대신 0을 쓰며 지수는 1 − 바이어스다."
+          "note": "비정규수는 숨은 1 대신 0을 쓰며 지수는 1 − 바이어스(Bias)다."
         },
         {
           "kind": "concept",
           "title": "범위와 정밀도",
           "points": [
-            "단정도 정규수의 실제 지수 범위는 −126~127, 배정도는 −1022~1023이다. 최소 양의 비정규수는 각각 2^{−149}, 2^{−1074}다.",
-            "고정소수점은 표현값 사이 간격이 일정하다. 부동소수점은 지수로 넓은 범위를 표현하지만 크기에 따라 값 사이 간격이 달라지며 반올림이 생길 수 있다."
+            "단정도(Single Precision) 정규수(Normal Number)의 실제 지수 범위는 −126~127, 배정도(Double Precision)는 −1022~1023이다. 최소 양의 비정규수(Subnormal Number)는 각각 2^{−149}, 2^{−1074}다.",
+            "고정소수점(Fixed Point)은 표현값 사이 간격이 일정하다. 부동소수점(Floating Point)은 지수로 넓은 범위를 표현하지만 크기에 따라 값 사이 간격이 달라지며 반올림(Rounding)이 생길 수 있다."
           ]
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "정규화에서 생략하는 1은 정규수에만 적용한다. 지수 필드가 모두 0이면 비정규수 또는 0이다.",
-            "0.1처럼 유한 이진소수로 표현할 수 없는 값은 유한한 분수부로 정확히 저장할 수 없다."
+            "정규화(Normalization)에서 생략하는 1은 정규수(Normal Number)에만 적용한다. 지수 필드(Exponent Field)가 모두 0이면 비정규수(Subnormal Number) 또는 0이다.",
+            "0.1처럼 유한 이진소수로 표현할 수 없는 값은 유한한 분수부(Fraction)로 정확히 저장할 수 없다."
           ]
         }
       ]
@@ -1220,7 +1220,7 @@ window.TOPICS["cs-floating-point"] = {
 
 window.TOPICS["cs-op-precedence"] = {
   "id": "cs-op-precedence",
-  "title": "연산자와 우선순위",
+  "title": "연산자(Operator)와 우선순위(Precedence)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -1235,70 +1235,70 @@ window.TOPICS["cs-op-precedence"] = {
       "sections": [
         {
           "kind": "table",
-          "title": "C 우선순위 (높은 순)",
+          "title": "C 우선순위(Precedence) (높은 순)",
           "columns": [
-            "연산자",
-            "결합"
+            "연산자(Operator)",
+            "결합(Associativity)"
           ],
           "rows": [
             [
-              "후위 ++ -- 등",
+              "후위(Postfix) ++ -- 등",
               "왼쪽"
             ],
             [
-              "단항 ++ -- ! ~ 등",
+              "단항(Unary) ++ -- ! ~ 등",
               "오른쪽"
             ],
             [
-              "곱셈 * / %",
+              "곱셈(Multiplicative) * / %",
               "왼쪽"
             ],
             [
-              "덧셈 + -",
+              "덧셈(Additive) + -",
               "왼쪽"
             ],
             [
-              "시프트 << >>",
+              "시프트(Shift) << >>",
               "왼쪽"
             ],
             [
-              "관계 < <= > >=",
+              "관계(Relational) < <= > >=",
               "왼쪽"
             ],
             [
-              "동등 == !=",
+              "동등(Equality) == !=",
               "왼쪽"
             ],
             [
-              "비트 &",
+              "비트(Bitwise AND) &",
               "왼쪽"
             ],
             [
-              "비트 ^",
+              "비트(Bitwise XOR) ^",
               "왼쪽"
             ],
             [
-              "비트 |",
+              "비트(Bitwise OR) |",
               "왼쪽"
             ],
             [
-              "논리 &&",
+              "논리(Logical AND) &&",
               "왼쪽"
             ],
             [
-              "논리 ||",
+              "논리(Logical OR) ||",
               "왼쪽"
             ],
             [
-              "조건 ? :",
+              "조건(Conditional) ? :",
               "오른쪽"
             ],
             [
-              "대입 = += 등",
+              "대입(Assignment) = += 등",
               "오른쪽"
             ],
             [
-              "콤마 ,",
+              "콤마(Comma) ,",
               "왼쪽"
             ]
           ],
@@ -1306,34 +1306,34 @@ window.TOPICS["cs-op-precedence"] = {
         },
         {
           "kind": "concept",
-          "title": "단락과 조건 선택",
+          "title": "단락(Short-Circuit Evaluation)과 조건 선택",
           "points": [
             "논리 연산의 결과는 0 또는 1이다. `&&`는 왼쪽이 0이면, `||`는 왼쪽이 0이 아니면 오른쪽을 평가하지 않는다.",
-            "`조건 ? 참식 : 거짓식`은 조건에 따라 둘 중 한 식만 평가한다. 콤마 연산자는 왼쪽부터 평가하고 오른쪽 값을 결과로 내며 함수 인수 사이의 쉼표와 구별한다."
+            "`조건 ? 참식 : 거짓식`은 조건에 따라 둘 중 한 식만 평가한다. 콤마 연산자(Comma Operator)는 왼쪽부터 평가하고 오른쪽 값을 결과로 내며 함수 인수(Function Argument) 사이의 쉼표와 구별한다."
           ]
         },
         {
           "kind": "concept",
           "title": "정수 연산과 증감",
           "points": [
-            "C99 이후 정수 나눗셈의 몫은 0 방향으로 잘린다. 나머지는 피제수와 부호가 같거나 0이다. `-17 / 5`는 −3, `-17 % 5`는 −2다.",
-            "전위 증감은 변경한 값을, 후위 증감은 변경 전 값을 식의 값으로 쓴다. 결합 방향은 묶는 법이며 피연산자의 평가 순서를 일반적으로 정하지 않는다."
+            "C99 이후 정수 나눗셈(Integer Division)의 몫은 0 방향으로 잘린다. 나머지(Remainder)는 피제수(Dividend)와 부호가 같거나 0이다. `-17 / 5`는 −3, `-17 % 5`는 −2다.",
+            "전위 증감(Prefix Increment/Decrement)은 변경한 값을, 후위 증감(Postfix Increment/Decrement)은 변경 전 값을 식의 값으로 쓴다. 결합 방향(Associativity)은 묶는 법이며 피연산자(Operand)의 평가 순서(Evaluation Order)를 일반적으로 정하지 않는다."
           ]
         },
         {
           "kind": "code",
-          "title": "비트 연산과 시프트",
+          "title": "비트 연산(Bitwise Operation)과 시프트(Shift)",
           "lang": "c",
           "code": "12 & 10   // 8\n12 | 10   // 14\n12 ^ 10   // 6\n(3u << 1) // 6\n(16u >> 2) // 4",
-          "note": "`&`는 두 비트가 모두 1일 때, `|`는 하나라도 1일 때, `^`는 서로 다를 때 1이다. `~`는 정수 승격 후 모든 비트를 반전한다."
+          "note": "`&`는 두 비트가 모두 1일 때, `|`는 하나라도 1일 때, `^`는 서로 다를 때 1이다. `~`는 정수 승격(Integer Promotion) 후 모든 비트를 반전한다."
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "`a & b == c`는 `a & (b == c)`로 묶인다. 비트 연산 결과를 비교할 때 괄호에 주의한다.",
-            "부호 없는 정수의 오른쪽 시프트는 빈칸을 0으로 채운다. 음수인 부호 있는 정수의 오른쪽 시프트 결과는 구현에 따라 달라질 수 있다.",
-            "같은 스칼라를 순서 보장 없이 여러 번 변경하는 `i++ + ++i`의 동작은 정의되지 않는다."
+            "`a & b == c`는 `a & (b == c)`로 묶인다. 비트 연산(Bitwise Operation) 결과를 비교할 때 괄호에 주의한다.",
+            "부호 없는 정수의 오른쪽 시프트(Right Shift)는 빈칸을 0으로 채운다. 음수인 부호 있는 정수의 오른쪽 시프트 결과는 구현에 따라 달라질 수 있다.",
+            "같은 스칼라(Scalar)를 순서 보장 없이 여러 번 변경하는 `i++ + ++i`의 동작은 정의되지 않는다."
           ]
         }
       ]

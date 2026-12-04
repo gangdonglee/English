@@ -3,7 +3,7 @@ window.TOPICS = window.TOPICS || {};
 
 window.TOPICS["cs-hw-sw"] = {
   "id": "cs-hw-sw",
-  "title": "컴퓨터의 구성: 하드웨어와 소프트웨어",
+  "title": "컴퓨터의 구성: 하드웨어(Hardware)와 소프트웨어(Software)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -26,43 +26,43 @@ window.TOPICS["cs-hw-sw"] = {
           ],
           "rows": [
             [
-              "입력",
+              "입력(Input)",
               "자료 전달",
               "키보드"
             ],
             [
-              "출력",
+              "출력(Output)",
               "결과 제시",
               "모니터"
             ],
             [
-              "기억",
+              "기억(Storage)",
               "자료·명령 저장",
-              "주기억장치"
+              "주기억장치(Main Memory)"
             ],
             [
-              "연산",
+              "연산(Arithmetic and Logic)",
               "산술·논리 처리",
-              "ALU"
+              "ALU(Arithmetic Logic Unit)"
             ],
             [
-              "제어",
+              "제어(Control)",
               "명령 해독·제어",
-              "제어장치"
+              "제어장치(Control Unit)"
             ]
           ]
         },
         {
           "kind": "concept",
-          "title": "CPU와 버스",
+          "title": "CPU와 버스(Bus)",
           "points": [
-            "CPU는 연산장치와 제어장치, 내부의 고속 기억 공간인 레지스터로 구성된다.",
-            "주소 버스는 접근할 위치, 데이터 버스는 명령과 자료, 제어 버스는 읽기·쓰기나 인터럽트 등의 신호를 전달한다."
+            "CPU는 연산장치(Arithmetic Logic Unit)와 제어장치(Control Unit), 내부의 고속 기억 공간인 레지스터(Register)로 구성된다.",
+            "주소 버스(Address Bus)는 접근할 위치, 데이터 버스(Data Bus)는 명령과 자료, 제어 버스(Control Bus)는 읽기·쓰기나 인터럽트(Interrupt) 등의 신호를 전달한다."
           ]
         },
         {
           "kind": "table",
-          "title": "명령어와 데이터의 경로",
+          "title": "명령어(Instruction)와 데이터의 경로",
           "columns": [
             "구조",
             "기억 공간",
@@ -70,24 +70,24 @@ window.TOPICS["cs-hw-sw"] = {
           ],
           "rows": [
             [
-              "폰 노이만",
+              "폰 노이만(Von Neumann Architecture)",
               "공유",
               "공유"
             ],
             [
-              "하버드",
+              "하버드(Harvard Architecture)",
               "분리",
               "분리"
             ]
           ],
-          "note": "폰 노이만 구조는 프로그램을 기억장치에 저장한다. 공유 경로의 대역폭이 명령 인출과 데이터 접근을 제한할 수 있다."
+          "note": "폰 노이만 구조는 프로그램을 기억장치에 저장한다. 공유 경로의 대역폭(Bandwidth)이 명령 인출(Instruction Fetch)과 데이터 접근(Data Access)을 제한할 수 있다."
         },
         {
           "kind": "concept",
           "title": "소프트웨어 분류",
           "points": [
-            "시스템 소프트웨어에는 자원을 관리하는 운영체제, 프로그램을 번역하는 컴파일러, 백업 등 운영을 돕는 유틸리티가 포함된다.",
-            "문서 편집기와 회계 프로그램은 응용 소프트웨어다. 펌웨어는 장치를 제어하며 주로 플래시 등의 비휘발성 기억장치에 저장한다."
+            "시스템 소프트웨어(System Software)에는 자원을 관리하는 운영체제(Operating System), 프로그램을 번역하는 컴파일러(Compiler), 백업 등 운영을 돕는 유틸리티(Utility)가 포함된다.",
+            "문서 편집기와 회계 프로그램은 응용 소프트웨어(Application Software)다. 펌웨어(Firmware)는 장치를 제어하며 주로 플래시(Flash Memory) 등의 비휘발성 기억장치(Nonvolatile Memory)에 저장한다."
           ]
         },
         {
@@ -100,29 +100,29 @@ window.TOPICS["cs-hw-sw"] = {
           "rows": [
             [
               "1",
-              "진공관"
+              "진공관(Vacuum Tube)"
             ],
             [
               "2",
-              "트랜지스터"
+              "트랜지스터(Transistor)"
             ],
             [
               "3",
-              "집적회로"
+              "집적회로(Integrated Circuit)"
             ],
             [
               "4",
               "고밀도 집적회로"
             ]
           ],
-          "note": "4세대의 핵심은 마이크로프로세서의 등장이다."
+          "note": "4세대의 핵심은 마이크로프로세서(Microprocessor)의 등장이다."
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "하버드 구조도 명령을 별도 기억장치에 저장할 수 있다.",
-            "플래시에 저장한 펌웨어는 장치가 지원하면 갱신할 수 있다."
+            "하버드 구조(Harvard Architecture)도 명령을 별도 기억장치에 저장할 수 있다.",
+            "플래시(Flash Memory)에 저장한 펌웨어(Firmware)는 장치가 지원하면 갱신할 수 있다."
           ]
         }
       ]
@@ -265,7 +265,7 @@ window.TOPICS["cs-hw-sw"] = {
         },
         {
           "id": "cs-hw-sw-m3",
-          "title": "버스",
+          "title": "버스(Bus)",
           "text": "접근 위치는 [[주소]], 읽기 신호는 [[제어]] 버스로 전달한다."
         },
         {
@@ -295,7 +295,7 @@ window.TOPICS["cs-perf-units"] = {
       "sections": [
         {
           "kind": "table",
-          "title": "시간 접두어",
+          "title": "시간 접두어(SI Prefixes)",
           "columns": [
             "단위",
             "초 환산"
@@ -329,35 +329,35 @@ window.TOPICS["cs-perf-units"] = {
         },
         {
           "kind": "concept",
-          "title": "용량과 클록",
+          "title": "용량과 클록(Clock)",
           "points": [
             "KB, MB, GB, TB, PB, EB는 단계마다 10^{3}배다. KiB, MiB, GiB, TiB, PiB, EiB는 단계마다 2^{10}배다.",
-            "클록 주파수 f는 초당 사이클 수(Hz)다. 한 사이클의 시간인 주기 T는 1/f초다."
+            "클록 주파수(Clock Frequency) f는 초당 사이클(Cycle) 수(Hz)다. 한 사이클의 시간인 주기(Clock Period) T는 1/f초다."
           ]
         },
         {
           "kind": "concept",
-          "title": "CPU 실행시간과 처리율",
+          "title": "CPU 실행시간(CPU Execution Time)과 처리율(Throughput)",
           "points": [
-            "CPI는 명령어당 평균 사이클 수다. 명령어 종류별 CPI는 실제 실행 횟수로 가중평균한다.",
-            "CPU 실행시간 = 명령어 수 × CPI × 클록 주기. 명령어 8 × 10^{8}개, CPI 1.5, 클록 3 GHz이면 0.4초다.",
-            "MIPS = f ÷ (CPI × 10^{6}). 위 CPU는 2000 MIPS다. 1 MFLOPS는 초당 10^{6}회 부동소수점 연산을 뜻하며 한 명령이 여러 연산을 수행할 수 있다."
+            "CPI(Cycles Per Instruction)는 명령어당 평균 사이클 수다. 명령어 종류별 CPI는 실제 실행 횟수로 가중평균한다.",
+            "CPU 실행시간 = 명령어 수(Instruction Count) × CPI × 클록 주기(Clock Period). 명령어 8 × 10^{8}개, CPI 1.5, 클록 3 GHz이면 0.4초다.",
+            "MIPS(Million Instructions Per Second) = f ÷ (CPI × 10^{6}). 위 CPU는 2000 MIPS다. 1 MFLOPS는 초당 10^{6}회 부동소수점 연산(Floating-Point Operation)을 뜻하며 한 명령이 여러 연산을 수행할 수 있다."
           ]
         },
         {
           "kind": "concept",
-          "title": "암달의 법칙",
+          "title": "암달의 법칙(Amdahl's Law)",
           "points": [
-            "개선 전 시간 중 대상 부분의 비율이 p이고 이 부분의 속도가 s배가 되면 전체 속도는 1 ÷ [(1 − p) + p/s]배가 된다.",
-            "실행시간의 75%를 3배로 가속하면 새 시간은 원래의 50%다. 전체 속도는 2배다."
+            "개선 전 시간 중 대상 부분의 비율이 p이고 이 부분의 속도가 s배가 되면 전체 속도(Speedup)는 1 ÷ [(1 − p) + p/s]배가 된다.",
+            "실행시간(Execution Time)의 75%를 3배로 가속하면 새 시간은 원래의 50%다. 전체 속도는 2배다."
           ]
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "같은 작업의 성능비는 실행시간의 역비다. 명령어 수와 CPI도 달라질 수 있으므로 클록만으로 성능을 단정할 수 없다.",
-            "암달의 법칙의 p는 개선 전 시간을 기준으로 한다. KB의 정의가 문제에 주어지면 그 조건을 따른다."
+            "같은 작업의 성능비는 실행시간(Execution Time)의 역비다. 명령어 수(Instruction Count)와 CPI도 달라질 수 있으므로 클록(Clock)만으로 성능을 단정할 수 없다.",
+            "암달의 법칙(Amdahl's Law)의 p는 개선 전 시간을 기준으로 한다. KB의 정의가 문제에 주어지면 그 조건을 따른다."
           ]
         }
       ]
@@ -503,12 +503,12 @@ window.TOPICS["cs-perf-units"] = {
       "cards": [
         {
           "id": "cs-perf-units-m1",
-          "title": "실행시간",
+          "title": "실행시간(Execution Time)",
           "text": "명령어 수 × [[CPI]] × [[클록 주기]]가 CPU 실행시간이다."
         },
         {
           "id": "cs-perf-units-m2",
-          "title": "시간 접두어",
+          "title": "시간 접두어(SI Prefixes)",
           "text": "나노는 [[10^{−9}]], 피코는 [[10^{−12}]]이다."
         },
         {
@@ -518,7 +518,7 @@ window.TOPICS["cs-perf-units"] = {
         },
         {
           "id": "cs-perf-units-m4",
-          "title": "암달의 법칙",
+          "title": "암달의 법칙(Amdahl's Law)",
           "text": "개선 대상의 비율은 [[개선 전]] 실행시간을 기준으로 한다."
         }
       ]

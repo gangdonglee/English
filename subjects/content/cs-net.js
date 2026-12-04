@@ -3,7 +3,7 @@ window.TOPICS = window.TOPICS || {};
 
 window.TOPICS["cs-datacomm-overview"] = {
   id: "cs-datacomm-overview",
-  title: "데이터 통신 개요",
+  title: "데이터 통신(Data Communication) 개요",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "통신 시스템의 구성과 매체를 구분하고 전송률의 한계를 계산한다.",
@@ -15,29 +15,29 @@ window.TOPICS["cs-datacomm-overview"] = {
       sections: [
         {
           kind: "concept",
-          title: "통신 시스템",
-          points: ["**DTE**는 데이터를 생성하거나 소비하는 단말이다. **DCE**는 DTE와 회선을 연결하고 신호 변환이나 타이밍 제공을 맡는다.","통신 회선은 신호가 지나는 경로이고, 통신 제어 장치는 회선 접속, 송수신 순서, 오류 처리 등을 제어한다."],
+          title: "통신 시스템(Communication System)",
+          points: ["**DTE(Data Terminal Equipment)**는 데이터를 생성하거나 소비하는 단말이다. **DCE(Data Circuit-terminating Equipment)**는 DTE와 회선을 연결하고 신호 변환이나 타이밍 제공을 맡는다.","통신 회선(Communication Line)은 신호가 지나는 경로이고, 통신 제어 장치는 회선 접속, 송수신 순서, 오류 처리 등을 제어한다."],
         },
         {
           kind: "concept",
-          title: "전송률과 채널 용량",
-          points: ["baud는 초당 심벌 수, bps는 초당 비트 수다. M개 심벌이 각각 같은 수의 비트를 나타내면 bps = baud × log_{2}M이다.","**나이퀴스트**의 무잡음 대역 제한 채널 최대 전송률은 2B·log_{2}M bps다. B는 Hz 단위 대역폭이다.","**샤논**의 잡음 채널 용량은 C = B·log_{2}(1+S/N) bps다. S/N은 전력비이며, dB 값은 10·log_{10}(S/N)으로 환산한다."],
+          title: "전송률(Transmission Rate)과 채널 용량(Channel Capacity)",
+          points: ["baud는 초당 심벌(Symbol) 수, bps는 초당 비트 수다. M개 심벌이 각각 같은 수의 비트를 나타내면 bps = baud × log_{2}M이다.","**나이퀴스트(Nyquist)**의 무잡음 대역 제한 채널 최대 전송률은 2B·log_{2}M bps다. B는 Hz 단위 대역폭(Bandwidth)이다.","**샤논(Shannon)**의 잡음 채널 용량은 C = B·log_{2}(1+S/N) bps다. S/N은 전력비이며, dB 값은 10·log_{10}(S/N)으로 환산한다."],
         },
         {
           kind: "table",
-          title: "전송 매체",
+          title: "전송 매체(Transmission Media)",
           columns: ["매체","신호","특징"],
           rows: [
-            ["꼬임선","전기","꼬임으로 간섭 완화"],
-            ["동축","전기","외부 도체로 차폐"],
-            ["광섬유","빛","전자기 간섭에 강함"],
-            ["무선","전자기파","공간 전파"],
+            ["꼬임선(Twisted Pair)","전기","꼬임으로 간섭 완화"],
+            ["동축(Coaxial Cable)","전기","외부 도체로 차폐"],
+            ["광섬유(Optical Fiber)","빛","전자기 간섭에 강함"],
+            ["무선(Wireless)","전자기파","공간 전파"],
           ],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["**감쇠**는 전파 중 신호 세기가 줄어드는 현상이다. **잡음**은 원신호에 섞인 불필요한 성분이며 열잡음, 누화, 충격 잡음 등이 있다.","대역폭과 심벌 수만 주어지면 무잡음 한계를, 대역폭과 신호 대 잡음비가 주어지면 잡음 채널 용량을 구한다."],
+          points: ["**감쇠(Attenuation)**는 전파 중 신호 세기가 줄어드는 현상이다. **잡음(Noise)**은 원신호에 섞인 불필요한 성분이며 열잡음(Thermal Noise), 누화(Crosstalk), 충격 잡음(Impulse Noise) 등이 있다.","대역폭과 심벌 수만 주어지면 무잡음 한계를, 대역폭과 신호 대 잡음비(Signal-to-Noise Ratio)가 주어지면 잡음 채널 용량을 구한다."],
         },
       ],
     },
@@ -169,7 +169,7 @@ window.TOPICS["cs-datacomm-overview"] = {
 
 window.TOPICS["cs-transmission"] = {
   id: "cs-transmission",
-  title: "데이터 전송 기술",
+  title: "데이터 전송(Data Transmission) 기술",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "비트 전달 방식과 동기화, 통신 방향, 회선 부호화를 구분한다.",
@@ -181,33 +181,33 @@ window.TOPICS["cs-transmission"] = {
       sections: [
         {
           kind: "concept",
-          title: "직렬과 병렬",
-          points: ["직렬은 한 전송 경로에서 비트를 차례로 보낸다. 병렬은 여러 경로에서 여러 비트를 동시에 보낸다.","장거리 병렬 전송에서는 선마다 도착 시점이 달라지는 스큐와 누화가 문제가 되기 쉽다."],
+          title: "직렬(Serial)과 병렬(Parallel)",
+          points: ["직렬은 한 전송 경로에서 비트를 차례로 보낸다. 병렬은 여러 경로에서 여러 비트를 동시에 보낸다.","장거리 병렬 전송에서는 선마다 도착 시점이 달라지는 스큐(Skew)와 누화(Crosstalk)가 문제가 되기 쉽다."],
         },
         {
           kind: "concept",
-          title: "비동기와 동기",
-          points: ["비동기는 보통 문자 단위로 시작·정지 비트를 붙이며 문자 사이에 유휴 구간을 둘 수 있다. 수신기는 시작 비트를 기준으로 문자 내부의 비트 타이밍을 맞춘다.","동기는 연속적으로 블록이나 프레임을 보내며 송수신 타이밍을 맞춘다. 문자 동기는 SYN 같은 동기 문자를, 비트 지향 동기는 플래그 같은 비트 패턴을 이용해 프레임 경계를 표시한다."],
+          title: "비동기(Asynchronous)와 동기(Synchronous)",
+          points: ["비동기는 보통 문자 단위로 시작·정지 비트(Start and Stop Bits)를 붙이며 문자 사이에 유휴 구간(Idle Period)을 둘 수 있다. 수신기는 시작 비트를 기준으로 문자 내부의 비트 타이밍을 맞춘다.","동기는 연속적으로 블록이나 프레임을 보내며 송수신 타이밍을 맞춘다. 문자 동기(Character Synchronization)는 SYN 같은 동기 문자를, 비트 지향 동기(Bit-Oriented Synchronization)는 플래그(Flag) 같은 비트 패턴을 이용해 프레임 경계를 표시한다."],
         },
         {
           kind: "table",
           title: "전송 방향",
           columns: ["방식","방향","예"],
           rows: [
-            ["단방향","한 방향만","방송 수신"],
-            ["반이중","양방향 교대","무전기"],
-            ["전이중","양방향 동시","전화"],
+            ["단방향(Simplex)","한 방향만","방송 수신"],
+            ["반이중(Half-Duplex)","양방향 교대","무전기"],
+            ["전이중(Full-Duplex)","양방향 동시","전화"],
           ],
         },
         {
           kind: "concept",
-          title: "신호 대역과 부호화",
-          points: ["**베이스밴드**는 기저대역 신호를 전송하고, **브로드밴드** 전송은 반송파에 실어 주파수 대역을 나누어 쓸 수 있다.","**NRZ-L**은 비트값을 신호 레벨로 나타낸다. 같은 비트가 길게 반복되면 전이가 없어 클록 복원이 어려울 수 있다.","**맨체스터**는 비트 중앙에 항상 전이가 있으며 전이 방향으로 값을 나타낸다. **차분 맨체스터**는 중앙 전이로 동기를 유지하고 비트 시작점의 전이 유무로 값을 나타낸다."],
+          title: "신호 대역과 부호화(Encoding)",
+          points: ["**베이스밴드(Baseband)**는 기저대역 신호를 전송하고, **브로드밴드(Broadband)** 전송은 반송파(Carrier)에 실어 주파수 대역을 나누어 쓸 수 있다.","**NRZ-L**은 비트값을 신호 레벨로 나타낸다. 같은 비트가 길게 반복되면 전이가 없어 클록 복원(Clock Recovery)이 어려울 수 있다.","**맨체스터(Manchester Encoding)**는 비트 중앙에 항상 전이가 있으며 전이 방향으로 값을 나타낸다. **차분 맨체스터(Differential Manchester Encoding)**는 중앙 전이로 동기를 유지하고 비트 시작점의 전이 유무로 값을 나타낸다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["직렬·병렬은 비트가 지나가는 경로 수, 단방향·반이중·전이중은 송수신 방향과 동시성의 구분이다.","비동기 문자 전송의 시작·정지 비트는 오버헤드다. 동기 전송도 프레임 경계를 알려 주는 정보가 필요하다."],
+          points: ["직렬(Serial)·병렬(Parallel)은 비트가 지나가는 경로 수, 단방향(Simplex)·반이중(Half-Duplex)·전이중(Full-Duplex)은 송수신 방향과 동시성의 구분이다.","비동기 문자 전송(Asynchronous Character Transmission)의 시작·정지 비트는 오버헤드(Overhead)다. 동기 전송(Synchronous Transmission)도 프레임 경계를 알려 주는 정보가 필요하다."],
         },
       ],
     },
@@ -339,7 +339,7 @@ window.TOPICS["cs-transmission"] = {
 
 window.TOPICS["cs-modulation"] = {
   id: "cs-modulation",
-  title: "변조 방식",
+  title: "변조(Modulation) 방식",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "반송파 변조와 PCM의 처리 단계를 구분하고 심벌당 비트 수를 계산한다.",
@@ -351,29 +351,29 @@ window.TOPICS["cs-modulation"] = {
       sections: [
         {
           kind: "table",
-          title: "반송파 변조",
+          title: "반송파 변조(Carrier Modulation)",
           columns: ["바꾸는 요소","아날로그","디지털"],
           rows: [
-            ["진폭","AM","ASK"],
-            ["주파수","FM","FSK"],
-            ["위상","PM","PSK"],
+            ["진폭(Amplitude)","AM","ASK"],
+            ["주파수(Frequency)","FM","FSK"],
+            ["위상(Phase)","PM","PSK"],
             ["진폭과 위상","—","QAM"],
           ],
         },
         {
           kind: "concept",
-          title: "디지털 변조와 속도",
-          points: ["ASK, FSK, PSK는 디지털 입력에 따라 각각 진폭, 주파수, 위상 상태를 선택한다.","QAM은 직교하는 두 성분을 조합한다. 성상도에서 각 점은 하나의 심벌을 나타내며 진폭과 위상이 달라질 수 있다.","M = 2^{k}가지 심벌을 고정 길이로 매핑하면 심벌당 k = log_{2}M비트다."],
+          title: "디지털 변조(Digital Modulation)와 속도",
+          points: ["ASK, FSK, PSK는 디지털 입력에 따라 각각 진폭, 주파수, 위상 상태를 선택한다.","QAM은 직교하는 두 성분을 조합한다. 성상도(Constellation Diagram)에서 각 점은 하나의 심벌(Symbol)을 나타내며 진폭과 위상이 달라질 수 있다.","M = 2^{k}가지 심벌을 고정 길이로 매핑(Mapping)하면 심벌당 k = log_{2}M비트다."],
         },
         {
           kind: "concept",
-          title: "PCM과 장치",
-          points: ["**표본화**는 시간축에서 값을 뽑고, **양자화**는 진폭을 대표 단계로 근사하며, **부호화**는 단계 번호를 비트열로 바꾼다.","최고 주파수 f_{max}인 대역 제한 신호의 표본화 기준은 f_{s} ≥ 2f_{max}다. 표본화 주파수가 부족하면 앨리어싱이 생긴다.","모뎀은 신호를 변조·복조한다. PCM 코덱은 아날로그 신호의 디지털 부호화와 복호화를 처리한다."],
+          title: "PCM(Pulse Code Modulation)과 장치",
+          points: ["**표본화(Sampling)**는 시간축에서 값을 뽑고, **양자화(Quantization)**는 진폭을 대표 단계로 근사하며, **부호화(Encoding)**는 단계 번호를 비트열로 바꾼다.","최고 주파수 f_{max}인 대역 제한 신호(Band-Limited Signal)의 표본화 기준은 f_{s} ≥ 2f_{max}다. 표본화 주파수가 부족하면 앨리어싱(Aliasing)이 생긴다.","모뎀(Modem)은 신호를 변조(Modulation)·복조(Demodulation)한다. PCM 코덱(Codec)은 아날로그 신호의 디지털 부호화와 복호화(Decoding)를 처리한다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["PCM 비트율은 표본화 횟수 × 표본당 비트 수 × 채널 수다. 표본당 n비트로 표현할 수 있는 양자화 단계 수는 2^{n}개다.","표본화 주파수를 높이는 것과 양자화 단계를 세분하는 것은 서로 다른 조치다. 양자화 오차는 진폭을 대표값으로 근사할 때 생긴다."],
+          points: ["PCM 비트율(Bit Rate)은 표본화(Sampling) 횟수 × 표본당 비트 수 × 채널 수다. 표본당 n비트로 표현할 수 있는 양자화 단계(Quantization Level) 수는 2^{n}개다.","표본화 주파수(Sampling Frequency)를 높이는 것과 양자화 단계를 세분하는 것은 서로 다른 조치다. 양자화 오차(Quantization Error)는 진폭을 대표값으로 근사할 때 생긴다."],
         },
       ],
     },
@@ -505,7 +505,7 @@ window.TOPICS["cs-modulation"] = {
 
 window.TOPICS["cs-multiplexing"] = {
   id: "cs-multiplexing",
-  title: "다중화와 교환 방식",
+  title: "다중화(Multiplexing)와 교환(Switching) 방식",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "회선 공유 자원과 교환 단위를 기준으로 다중화와 교환을 비교한다.",
@@ -517,36 +517,36 @@ window.TOPICS["cs-multiplexing"] = {
       sections: [
         {
           kind: "table",
-          title: "다중화의 기준",
+          title: "다중화(Multiplexing)의 기준",
           columns: ["방식","분리 기준","특징"],
           rows: [
-            ["FDM","주파수","보호 대역"],
-            ["동기 TDM","고정 슬롯","유휴 슬롯 발생"],
-            ["통계적 TDM","동적 슬롯","채널 식별 필요"],
-            ["WDM","광 파장","광섬유 공유"],
-            ["CDM","코드","코드로 신호 분리"],
+            ["FDM(Frequency Division Multiplexing)","주파수","보호 대역(Guard Band)"],
+            ["동기 TDM(Synchronous TDM)","고정 슬롯","유휴 슬롯 발생"],
+            ["통계적 TDM(Statistical TDM)","동적 슬롯","채널 식별 필요"],
+            ["WDM(Wavelength Division Multiplexing)","광 파장","광섬유 공유"],
+            ["CDM(Code Division Multiplexing)","코드","코드로 신호 분리"],
           ],
         },
         {
           kind: "concept",
-          title: "시간 슬롯과 집중화",
-          points: ["동기 TDM은 각 입력에 일정한 슬롯을 배정한다. 통계적 TDM은 보낼 데이터가 있는 입력에 슬롯을 배정하고 버퍼를 사용한다.","집중화기는 여러 입력의 트래픽을 소수의 공유 회선에 모은다. 동시 요구가 용량을 넘으면 대기나, 방식에 따라 접속 차단이 생길 수 있다."],
+          title: "시간 슬롯(Time Slot)과 집중화(Concentration)",
+          points: ["동기 TDM(Synchronous TDM)은 각 입력에 일정한 슬롯을 배정한다. 통계적 TDM(Statistical TDM)은 보낼 데이터가 있는 입력에 슬롯을 배정하고 버퍼(Buffer)를 사용한다.","집중화기(Concentrator)는 여러 입력의 트래픽을 소수의 공유 회선에 모은다. 동시 요구가 용량을 넘으면 대기나, 방식에 따라 접속 차단이 생길 수 있다."],
         },
         {
           kind: "table",
-          title: "교환 방식",
+          title: "교환(Switching) 방식",
           columns: ["방식","전송 단위","특징"],
           rows: [
-            ["회선 교환","연결 회선","경로 자원 예약"],
-            ["메시지 교환","전체 메시지","전체 저장 후 전달"],
-            ["가상 회선","패킷","논리 경로 설정"],
-            ["데이터그램","패킷","각각 경로 결정"],
+            ["회선 교환(Circuit Switching)","연결 회선","경로 자원 예약"],
+            ["메시지 교환(Message Switching)","전체 메시지","전체 저장 후 전달(Store-and-Forward)"],
+            ["가상 회선(Virtual Circuit)","패킷","논리 경로 설정"],
+            ["데이터그램(Datagram)","패킷","각각 경로 결정"],
           ],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["회선 교환은 연결 설정 후 통신하며 유휴 중에도 예약 자원이 남을 수 있다. 메시지 교환은 중간 노드의 저장 공간과 지연 부담이 크다.","가상 회선은 설정된 경로를 패킷들이 공유하는 패킷 교환이다. 데이터그램은 패킷마다 목적지를 보고 전달하므로 경로나 도착 순서가 달라질 수 있다."],
+          points: ["회선 교환(Circuit Switching)은 연결 설정 후 통신하며 유휴 중에도 예약 자원이 남을 수 있다. 메시지 교환(Message Switching)은 중간 노드의 저장 공간과 지연 부담이 크다.","가상 회선(Virtual Circuit)은 설정된 경로를 패킷들이 공유하는 패킷 교환(Packet Switching)이다. 데이터그램(Datagram)은 패킷마다 목적지를 보고 전달하므로 경로나 도착 순서가 달라질 수 있다."],
         },
       ],
     },
@@ -678,7 +678,7 @@ window.TOPICS["cs-multiplexing"] = {
 
 window.TOPICS["cs-protocol"] = {
   id: "cs-protocol",
-  title: "프로토콜",
+  title: "프로토콜(Protocol)",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "통신 규약의 세 요소와 기능을 알고 BSC와 HDLC의 프레임 경계를 구분한다.",
@@ -690,33 +690,33 @@ window.TOPICS["cs-protocol"] = {
       sections: [
         {
           kind: "table",
-          title: "프로토콜 3요소",
+          title: "프로토콜(Protocol) 3요소",
           columns: ["요소","정하는 것"],
           rows: [
-            ["구문","데이터 형식"],
-            ["의미","제어 정보의 뜻"],
-            ["타이밍","송신 시점과 속도"],
+            ["구문(Syntax)","데이터 형식"],
+            ["의미(Semantics)","제어 정보의 뜻"],
+            ["타이밍(Timing)","송신 시점과 속도"],
           ],
         },
         {
           kind: "concept",
           title: "규약의 기능",
-          points: ["단편화·재조립은 크기 제한에 맞게 나누고 복원하는 기능이다. 캡슐화는 전달에 필요한 헤더나 트레일러를 덧붙이는 기능이다.","흐름 제어는 수신 능력에 송신량을 맞추고, 오류 제어는 손실·손상 등을 처리한다. 순서 제어는 순서 번호 등으로 순서를 관리한다.","동기화는 송수신 타이밍이나 데이터 경계를 맞춘다. 주소 지정은 통신 상대를 식별하고, 다중화는 여럿이 하나의 전송 자원을 공유하게 한다."],
+          points: ["단편화(Fragmentation)·재조립(Reassembly)은 크기 제한에 맞게 나누고 복원하는 기능이다. 캡슐화(Encapsulation)는 전달에 필요한 헤더(Header)나 트레일러(Trailer)를 덧붙이는 기능이다.","흐름 제어(Flow Control)는 수신 능력에 송신량을 맞추고, 오류 제어(Error Control)는 손실·손상 등을 처리한다. 순서 제어(Sequencing)는 순서 번호(Sequence Number) 등으로 순서를 관리한다.","동기화(Synchronization)는 송수신 타이밍이나 데이터 경계를 맞춘다. 주소 지정(Addressing)은 통신 상대를 식별하고, 다중화(Multiplexing)는 여럿이 하나의 전송 자원을 공유하게 한다."],
         },
         {
           kind: "concept",
           title: "문자·바이트·비트 지향",
-          points: ["문자 지향 방식의 예인 BSC는 SYN, STX, ETX 같은 제어 문자를 사용한다. 바이트 지향 방식은 바이트 단위로 프레임 경계를 해석하고 필요하면 이스케이프 바이트를 사용한다.","비트 지향 **HDLC** 프레임은 플래그 → 주소 → 제어 → 정보 → FCS → 플래그 순서다. 정보 필드는 프레임 종류에 따라 생략될 수 있다.","HDLC 플래그는 01111110이다. 송신기는 플래그 사이에 1이 연속 다섯 개 나오면 0을 삽입하고 수신기는 이를 제거한다.","I 프레임은 사용자 정보, S 프레임은 감시·제어, U 프레임은 링크 관리 등에 사용한다."],
+          points: ["문자 지향(Character-Oriented) 방식의 예인 BSC는 SYN, STX, ETX 같은 제어 문자(Control Character)를 사용한다. 바이트 지향(Byte-Oriented) 방식은 바이트 단위로 프레임 경계를 해석하고 필요하면 이스케이프 바이트(Escape Byte)를 사용한다.","비트 지향(Bit-Oriented) **HDLC(High-Level Data Link Control)** 프레임은 플래그(Flag) → 주소 → 제어 → 정보 → FCS(Frame Check Sequence) → 플래그 순서다. 정보 필드는 프레임 종류에 따라 생략될 수 있다.","HDLC 플래그는 01111110이다. 송신기는 플래그 사이에 1이 연속 다섯 개 나오면 0을 삽입하고 수신기는 이를 제거한다.","I 프레임(Information Frame)은 사용자 정보, S 프레임(Supervisory Frame)은 감시·제어, U 프레임(Unnumbered Frame)은 링크 관리 등에 사용한다."],
         },
         {
           kind: "concept",
           title: "HDLC 동작 모드",
-          points: ["**NRM**은 불균형 구성에서 종국이 주국의 허가를 받고 송신한다. **ARM**은 불균형 구성에서 종국이 명시적 허가 없이 송신을 시작할 수 있다.","**ABM**은 균형 구성의 결합국끼리 동작하며 어느 쪽도 전송을 시작할 수 있다."],
+          points: ["**NRM(Normal Response Mode)**은 불균형 구성(Unbalanced Configuration)에서 종국(Secondary Station)이 주국(Primary Station)의 허가를 받고 송신한다. **ARM(Asynchronous Response Mode)**은 불균형 구성에서 종국이 명시적 허가 없이 송신을 시작할 수 있다.","**ABM(Asynchronous Balanced Mode)**은 균형 구성(Balanced Configuration)의 결합국(Combined Station)끼리 동작하며 어느 쪽도 전송을 시작할 수 있다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["HDLC의 FCS는 오류 검출용이며 주소 필드는 상대 식별에 쓰인다. 비트 스터핑은 프레임 데이터가 플래그로 해석되는 일을 막는다."],
+          points: ["HDLC의 FCS는 오류 검출(Error Detection)용이며 주소 필드는 상대 식별에 쓰인다. 비트 스터핑(Bit Stuffing)은 프레임 데이터가 플래그로 해석되는 일을 막는다."],
         },
       ],
     },
@@ -848,7 +848,7 @@ window.TOPICS["cs-protocol"] = {
 
 window.TOPICS["cs-osi"] = {
   id: "cs-osi",
-  title: "OSI 7계층 참조 모델",
+  title: "OSI 7계층 참조 모델(Reference Model)",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "OSI 계층을 기능·데이터 단위·대표 장비 및 프로토콜로 식별한다.",
@@ -861,12 +861,12 @@ window.TOPICS["cs-osi"] = {
         {
           kind: "table",
           title: "하위 네 계층",
-          columns: ["계층","주요 기능","PDU","대표 예"],
+          columns: ["계층","주요 기능","PDU(Protocol Data Unit)","대표 예"],
           rows: [
-            ["1 물리","신호 전달","비트","허브·리피터"],
-            ["2 데이터 링크","프레임 전달","프레임","스위치·HDLC"],
-            ["3 네트워크","논리 주소·경로","패킷","라우터·IP"],
-            ["4 전송","종단 간 전달","세그먼트 등","TCP·UDP"],
+            ["1 물리(Physical Layer)","신호 전달","비트","허브(Hub)·리피터(Repeater)"],
+            ["2 데이터 링크(Data Link Layer)","프레임(Frame) 전달","프레임","스위치(Switch)·HDLC"],
+            ["3 네트워크(Network Layer)","논리 주소(Logical Address)·경로","패킷(Packet)","라우터(Router)·IP"],
+            ["4 전송(Transport Layer)","종단 간 전달(End-to-End Delivery)","세그먼트(Segment) 등","TCP·UDP"],
           ],
         },
         {
@@ -874,20 +874,20 @@ window.TOPICS["cs-osi"] = {
           title: "상위 세 계층",
           columns: ["계층","주요 기능","PDU","대표 예"],
           rows: [
-            ["5 세션","대화·동기점","데이터","세션 관리"],
-            ["6 표현","형식 변환","데이터","압축·암호화"],
-            ["7 응용","응용 서비스","메시지","HTTP·FTP"],
+            ["5 세션(Session Layer)","대화·동기점(Synchronization Point)","데이터","세션 관리"],
+            ["6 표현(Presentation Layer)","형식 변환","데이터","압축(Compression)·암호화(Encryption)"],
+            ["7 응용(Application Layer)","응용 서비스","메시지","HTTP·FTP"],
           ],
         },
         {
           kind: "concept",
-          title: "계층과 캡슐화",
-          points: ["물리는 신호·매체를 다루고, 데이터 링크는 같은 링크의 전달과 오류 검출을 다룬다. 네트워크는 여러 링크를 거치는 경로를 선택한다.","전송은 프로세스 간 전달을 맡으며 TCP 세그먼트와 UDP 데이터그램을 구분한다. 세션은 대화 제어와 동기점, 표현은 인코딩과 표현 형식을 다룬다.","송신 쪽에서는 상위 데이터에 하위 계층의 제어 정보를 붙인다. 링크 프레임은 헤더와 트레일러를 둘 수 있다. 수신 쪽에서는 역순으로 해석한다."],
+          title: "계층과 캡슐화(Encapsulation)",
+          points: ["물리(Physical Layer)는 신호·매체를 다루고, 데이터 링크(Data Link Layer)는 같은 링크의 전달과 오류 검출(Error Detection)을 다룬다. 네트워크(Network Layer)는 여러 링크를 거치는 경로를 선택한다.","전송(Transport Layer)은 프로세스 간 전달을 맡으며 TCP 세그먼트(Segment)와 UDP 데이터그램(Datagram)을 구분한다. 세션(Session Layer)은 대화 제어와 동기점(Synchronization Point), 표현(Presentation Layer)은 인코딩(Encoding)과 표현 형식을 다룬다.","송신 쪽에서는 상위 데이터에 하위 계층의 제어 정보를 붙인다. 링크 프레임은 헤더(Header)와 트레일러(Trailer)를 둘 수 있다. 수신 쪽에서는 역순으로 해석한다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["아래에서 위로 **물·데·네·전·세·표·응** 순서다. MAC 기반 프레임 전달은 데이터 링크, IP 기반 경로 선택은 네트워크다.","상위 세 계층 PDU는 교재에서 데이터 또는 메시지로 묶어 부르기도 한다. TCP 세그먼트와 링크 프레임은 별도로 구분한다."],
+          points: ["아래에서 위로 **물·데·네·전·세·표·응** 순서다. MAC 기반 프레임 전달은 데이터 링크(Data Link Layer), IP 기반 경로 선택은 네트워크(Network Layer)다.","상위 세 계층 PDU는 교재에서 데이터 또는 메시지로 묶어 부르기도 한다. TCP 세그먼트(Segment)와 링크 프레임(Link Frame)은 별도로 구분한다."],
         },
       ],
     },
@@ -1019,7 +1019,7 @@ window.TOPICS["cs-osi"] = {
 
 window.TOPICS["cs-tcpip"] = {
   id: "cs-tcpip",
-  title: "TCP/IP 4계층과 전송 계층",
+  title: "TCP/IP 4계층과 전송 계층(Transport Layer)",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "TCP/IP의 계층 대응과 포트를 익히고 TCP의 연결 및 전송량 제어를 구분한다.",
@@ -1034,15 +1034,15 @@ window.TOPICS["cs-tcpip"] = {
           title: "TCP/IP와 OSI 대응",
           columns: ["TCP/IP","OSI 대응","대표 예"],
           rows: [
-            ["응용","5–7","HTTP·DNS"],
-            ["전송","4","TCP·UDP"],
-            ["인터넷","3","IP·ICMP"],
-            ["네트워크 접근","1·2","이더넷"],
+            ["응용(Application Layer)","5–7","HTTP·DNS"],
+            ["전송(Transport Layer)","4","TCP·UDP"],
+            ["인터넷(Internet Layer)","3","IP·ICMP"],
+            ["네트워크 접근(Network Access Layer)","1·2","이더넷(Ethernet)"],
           ],
         },
         {
           kind: "table",
-          title: "응용 프로토콜 기본 포트",
+          title: "응용 프로토콜(Application Protocol) 기본 포트(Port)",
           columns: ["프로토콜","포트","전송"],
           rows: [
             ["HTTP","80","TCP"],
@@ -1060,22 +1060,22 @@ window.TOPICS["cs-tcpip"] = {
         {
           kind: "concept",
           title: "TCP와 UDP",
-          points: ["TCP는 연결 지향 바이트 스트림이다. 순서 번호, ACK, 재전송으로 신뢰성과 순서를 보장하고 흐름·혼잡 제어를 수행한다.","UDP는 연결 설정 없이 데이터그램을 전달한다. 자체 재전송이나 순서 보장이 없고 메시지 경계를 유지한다."],
+          points: ["TCP는 연결 지향(Connection-Oriented) 바이트 스트림(Byte Stream)이다. 순서 번호(Sequence Number), ACK(Acknowledgment), 재전송(Retransmission)으로 신뢰성과 순서를 보장하고 흐름·혼잡 제어를 수행한다.","UDP는 연결 설정 없이 데이터그램(Datagram)을 전달한다. 자체 재전송이나 순서 보장이 없고 메시지 경계를 유지한다."],
         },
         {
           kind: "concept",
-          title: "연결 설정과 종료",
-          points: ["일반적인 TCP 연결 설정은 **SYN → SYN+ACK → ACK**다. 양방향 초기 순서 번호를 알리고 확인한다.","전형적인 정상 종료는 **FIN → ACK → FIN → ACK**다. 두 방향을 독립적으로 닫으며 상황에 따라 ACK와 FIN이 합쳐질 수 있다."],
+          title: "연결 설정(Connection Establishment)과 종료",
+          points: ["일반적인 TCP 연결 설정은 **SYN → SYN+ACK → ACK**다. 양방향 초기 순서 번호(Initial Sequence Number)를 알리고 확인한다.","전형적인 정상 종료는 **FIN → ACK → FIN → ACK**다. 두 방향을 독립적으로 닫으며 상황에 따라 ACK와 FIN이 합쳐질 수 있다."],
         },
         {
           kind: "concept",
-          title: "흐름 제어와 혼잡 제어",
-          points: ["슬라이딩 윈도우는 여러 바이트를 ACK 전에 보낼 수 있게 한다. 수신 윈도우 rwnd는 수신 버퍼 보호에 쓰이고 혼잡 윈도우 cwnd는 네트워크 상태에 맞추어 조절된다.","일반적인 송신 한도는 min(rwnd, cwnd)이며 여기서 이미 보낸 미확인 바이트를 뺀 값(음수면 0)이 추가 송신 가능량이다.","**슬로 스타트**는 이상적으로 RTT마다 cwnd가 약 두 배가 된다. **혼잡 회피**는 고전적 TCP에서 RTT마다 약 한 MSS씩 늘리는 선형 증가를 한다."],
+          title: "흐름 제어(Flow Control)와 혼잡 제어(Congestion Control)",
+          points: ["슬라이딩 윈도우(Sliding Window)는 여러 바이트를 ACK 전에 보낼 수 있게 한다. 수신 윈도우(Receive Window) rwnd는 수신 버퍼 보호에 쓰이고 혼잡 윈도우(Congestion Window) cwnd는 네트워크 상태에 맞추어 조절된다.","일반적인 송신 한도는 min(rwnd, cwnd)이며 여기서 이미 보낸 미확인 바이트를 뺀 값(음수면 0)이 추가 송신 가능량이다.","**슬로 스타트(Slow Start)**는 이상적으로 RTT(Round-Trip Time)마다 cwnd가 약 두 배가 된다. **혼잡 회피(Congestion Avoidance)**는 고전적 TCP에서 RTT마다 약 한 MSS(Maximum Segment Size)씩 늘리는 선형 증가를 한다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["TCP/IP 응용 계층은 OSI의 세션·표현·응용 계층에 대응한다.","FTP 21은 제어, 20은 능동 모드의 서버 데이터 포트다. SNMP 161은 일반 요청, 162는 알림 수신에 쓰인다. DHCPv4는 서버 67, 클라이언트 68이다.","DNS는 일반 질의에 흔히 UDP를 쓰지만, 영역 전송 등에는 TCP를 쓴다."],
+          points: ["TCP/IP 응용 계층(Application Layer)은 OSI의 세션(Session)·표현(Presentation)·응용 계층에 대응한다.","FTP 21은 제어, 20은 능동 모드(Active Mode)의 서버 데이터 포트다. SNMP 161은 일반 요청, 162는 알림 수신에 쓰인다. DHCPv4는 서버 67, 클라이언트 68이다.","DNS는 일반 질의에 흔히 UDP를 쓰지만, 영역 전송(Zone Transfer) 등에는 TCP를 쓴다."],
         },
       ],
     },
@@ -1207,7 +1207,7 @@ window.TOPICS["cs-tcpip"] = {
 
 window.TOPICS["cs-ip"] = {
   id: "cs-ip",
-  title: "IP 주소와 IPv6",
+  title: "IP 주소(IP Address)와 IPv6",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "IPv4와 IPv6 주소 체계를 비교하고 주소 관련 보조 기술을 구분한다.",
@@ -1219,35 +1219,35 @@ window.TOPICS["cs-ip"] = {
       sections: [
         {
           kind: "table",
-          title: "IPv4 클래스의 첫 옥텟",
-          columns: ["클래스","첫 옥텟","기본 마스크"],
+          title: "IPv4 클래스(Class)의 첫 옥텟(Octet)",
+          columns: ["클래스","첫 옥텟","기본 마스크(Default Mask)"],
           rows: [
             ["A","0–127","255.0.0.0"],
             ["B","128–191","255.255.0.0"],
             ["C","192–223","255.255.255.0"],
-            ["D","224–239","멀티캐스트"],
+            ["D","224–239","멀티캐스트(Multicast)"],
             ["E","240–255","예약 대역"],
           ],
         },
         {
           kind: "concept",
-          title: "IPv4 특수 주소와 헤더",
-          points: ["클래스 A의 비트 패턴 범위에는 0과 127이 들어가지만 일반 네트워크 번호는 1–126이다. IPv4 루프백은 127.0.0.0/8이며 127.0.0.1이 대표다.","사설 대역은 **10.0.0.0/8**, **172.16.0.0/12**, **192.168.0.0/16**이다. 172 대역은 두 번째 옥텟 16–31만 해당한다.","255.255.255.255는 제한 브로드캐스트다. 서브넷에서 호스트 비트를 모두 1로 한 주소는 해당 서브넷의 지향 브로드캐스트다.","IPv4 헤더의 TTL은 라우터마다 보통 1씩 줄고 0에 이르면 폐기된다. Protocol은 상위 프로토콜, IHL은 헤더 길이, Total Length는 헤더를 포함한 전체 길이, Header Checksum은 헤더 검사용이다.","단편화에는 Identification, Flags(DF·MF), Fragment Offset 필드를 쓴다. 출발지·목적지 주소도 IPv4 헤더에 들어간다."],
+          title: "IPv4 특수 주소와 헤더(Header)",
+          points: ["클래스 A의 비트 패턴 범위에는 0과 127이 들어가지만 일반 네트워크 번호는 1–126이다. IPv4 루프백(Loopback)은 127.0.0.0/8이며 127.0.0.1이 대표다.","사설 대역(Private Address Range)은 **10.0.0.0/8**, **172.16.0.0/12**, **192.168.0.0/16**이다. 172 대역은 두 번째 옥텟(Octet) 16–31만 해당한다.","255.255.255.255는 제한 브로드캐스트(Limited Broadcast)다. 서브넷(Subnet)에서 호스트 비트를 모두 1로 한 주소는 해당 서브넷의 지향 브로드캐스트(Directed Broadcast)다.","IPv4 헤더의 TTL(Time to Live)은 라우터마다 보통 1씩 줄고 0에 이르면 폐기된다. Protocol은 상위 프로토콜, IHL은 헤더 길이, Total Length는 헤더를 포함한 전체 길이, Header Checksum은 헤더 검사용이다.","단편화(Fragmentation)에는 Identification, Flags(DF·MF), Fragment Offset 필드를 쓴다. 출발지·목적지 주소도 IPv4 헤더에 들어간다."],
         },
         {
           kind: "concept",
           title: "IPv6 주소와 표기",
-          points: ["IPv6는 128비트를 16비트씩 8개 16진 블록으로 표기한다. 블록의 선행 0은 생략할 수 있고 연속된 0 블록은 주소당 한 번만 ::로 줄일 수 있다.","표준 권장 표기는 가장 긴 0 블록 연속열을 줄이며, 길이가 같으면 앞쪽을 선택한다. 0 블록 하나만 ::로 줄이는 표기는 권장 표기에서 쓰지 않는다.","유니캐스트는 한 인터페이스, 멀티캐스트는 그룹의 인터페이스들, 애니캐스트는 라우팅 기준상 가까운 그룹 구성원 하나에 전달한다. IPv6에는 브로드캐스트가 없으며 루프백은 ::1이다."],
+          points: ["IPv6는 128비트를 16비트씩 8개 16진 블록으로 표기한다. 블록의 선행 0은 생략할 수 있고 연속된 0 블록은 주소당 한 번만 ::로 줄일 수 있다.","표준 권장 표기는 가장 긴 0 블록 연속열을 줄이며, 길이가 같으면 앞쪽을 선택한다. 0 블록 하나만 ::로 줄이는 표기는 권장 표기에서 쓰지 않는다.","유니캐스트(Unicast)는 한 인터페이스, 멀티캐스트(Multicast)는 그룹의 인터페이스들, 애니캐스트(Anycast)는 라우팅 기준상 가까운 그룹 구성원 하나에 전달한다. IPv6에는 브로드캐스트(Broadcast)가 없으며 루프백(Loopback)은 ::1이다."],
         },
         {
           kind: "concept",
           title: "전환 기술과 주소 보조",
-          points: ["듀얼 스택은 두 IP 버전을 함께 운용한다. 터널링은 한 버전의 패킷을 다른 버전의 패킷 등에 캡슐화한다. 변환은 서로 다른 버전의 패킷 형식을 바꿔 통신하게 한다.","ARP는 로컬 링크에서 알려진 IPv4 주소에 해당하는 MAC 주소를 찾는다. RARP는 MAC으로 자신의 IPv4 주소를 알아내던 방식이다. IPv6는 이웃 탐색을 사용한다.","NAT는 주소를 변환하고 NAPT는 포트까지 매핑할 수 있다. DHCP는 임대 방식으로 IP 주소와 마스크, 게이트웨이 등의 설정을 제공한다."],
+          points: ["듀얼 스택(Dual Stack)은 두 IP 버전을 함께 운용한다. 터널링(Tunneling)은 한 버전의 패킷을 다른 버전의 패킷 등에 캡슐화(Encapsulation)한다. 변환은 서로 다른 버전의 패킷 형식을 바꿔 통신하게 한다.","ARP는 로컬 링크에서 알려진 IPv4 주소에 해당하는 MAC 주소를 찾는다. RARP는 MAC으로 자신의 IPv4 주소를 알아내던 방식이다. IPv6는 이웃 탐색(Neighbor Discovery)을 사용한다.","NAT는 주소를 변환하고 NAPT는 포트까지 매핑(Mapping)할 수 있다. DHCP는 임대(Lease) 방식으로 IP 주소와 마스크, 게이트웨이(Gateway) 등의 설정을 제공한다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["현재 서브넷 범위는 주어진 CIDR 접두어로 판단한다. A·B·C 기본 마스크는 클래스 기반 문항에서 적용한다.","IPv6 Hop Limit은 IPv4 TTL에 대응한다. IPv6 기본 헤더에는 헤더 체크섬이 없다."],
+          points: ["현재 서브넷(Subnet) 범위는 주어진 CIDR 접두어(Prefix)로 판단한다. A·B·C 기본 마스크(Default Mask)는 클래스 기반 문항에서 적용한다.","IPv6 Hop Limit은 IPv4 TTL에 대응한다. IPv6 기본 헤더에는 헤더 체크섬(Header Checksum)이 없다."],
         },
       ],
     },
@@ -1379,7 +1379,7 @@ window.TOPICS["cs-ip"] = {
 
 window.TOPICS["cs-subnetting"] = {
   id: "cs-subnetting",
-  title: "IPv4 서브네팅과 CIDR",
+  title: "IPv4 서브네팅(Subnetting)과 CIDR",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "CIDR 접두어로 주소 범위를 계산하고 서브넷 분할과 경로 집약을 판단한다.",
@@ -1391,18 +1391,18 @@ window.TOPICS["cs-subnetting"] = {
       sections: [
         {
           kind: "concept",
-          title: "마스크와 개수",
-          points: ["CIDR의 /p는 마스크 왼쪽에서 연속된 1의 개수다. 호스트 비트 수 h = 32 − p이고 블록당 주소는 2^{h}개다.","기존 /p 블록을 /q로 균등 분할하면 서브넷은 2^{q−p}개다. 일반 서브넷의 사용 가능 호스트는 블록마다 2^{h} − 2개다.","VLSM은 서로 다른 길이의 마스크를 사용한다. 호스트 요구량이 큰 블록부터 맞는 경계에 배정하면 부족과 중복을 줄일 수 있다."],
+          title: "마스크(Mask)와 개수",
+          points: ["CIDR(Classless Inter-Domain Routing)의 /p는 마스크 왼쪽에서 연속된 1의 개수다. 호스트 비트(Host Bits) 수 h = 32 − p이고 블록당 주소는 2^{h}개다.","기존 /p 블록을 /q로 균등 분할하면 서브넷(Subnet)은 2^{q−p}개다. 일반 서브넷의 사용 가능 호스트는 블록마다 2^{h} − 2개다.","VLSM(Variable-Length Subnet Masking)은 서로 다른 길이의 마스크를 사용한다. 호스트 요구량이 큰 블록부터 맞는 경계에 배정하면 부족과 중복을 줄일 수 있다."],
         },
         {
           kind: "concept",
           title: "주소 범위 계산",
-          points: ["IP와 마스크를 비트 AND하면 네트워크 주소다. 네트워크 주소의 호스트 비트를 모두 1로 채우면 브로드캐스트 주소다.","네트워크와 브로드캐스트를 빼면 사용 가능 범위다. 두 IP에 같은 마스크를 적용한 네트워크 주소가 일치하면 같은 서브넷이다.","예를 들어 192.168.1.77/26의 블록 간격은 64다. 네트워크는 192.168.1.64, 브로드캐스트는 192.168.1.127, 호스트는 192.168.1.65–126이다."],
+          points: ["IP와 마스크를 비트 AND하면 네트워크 주소(Network Address)다. 네트워크 주소의 호스트 비트(Host Bits)를 모두 1로 채우면 브로드캐스트 주소(Broadcast Address)다.","네트워크와 브로드캐스트를 빼면 사용 가능 범위다. 두 IP에 같은 마스크를 적용한 네트워크 주소가 일치하면 같은 서브넷(Subnet)이다.","예를 들어 192.168.1.77/26의 블록 간격은 64다. 네트워크는 192.168.1.64, 브로드캐스트는 192.168.1.127, 호스트는 192.168.1.65–126이다."],
         },
         {
           kind: "table",
-          title: "마지막 옥텟의 빠른 계산",
-          columns: ["접두어","마지막 마스크","간격","호스트"],
+          title: "마지막 옥텟(Octet)의 빠른 계산",
+          columns: ["접두어(Prefix)","마지막 마스크","간격","호스트"],
           rows: [
             ["/25","128","128","126"],
             ["/26","192","64","62"],
@@ -1412,13 +1412,13 @@ window.TOPICS["cs-subnetting"] = {
         },
         {
           kind: "concept",
-          title: "슈퍼네팅과 경로 선택",
-          points: ["여러 블록을 상위 접두어로 묶어 경로를 요약한다. 정확히 합치려면 블록들이 연속하며 집약 블록의 경계에 맞아야 한다.","192.168.8.0/24와 192.168.9.0/24는 192.168.8.0/23으로 합칠 수 있다. 목적지가 둘 이상의 경로에 맞으면 접두어가 가장 긴 경로를 선택한다."],
+          title: "슈퍼네팅(Supernetting)과 경로 선택",
+          points: ["여러 블록을 상위 접두어(Prefix)로 묶어 경로를 요약한다. 정확히 합치려면 블록들이 연속하며 집약 블록의 경계에 맞아야 한다.","192.168.8.0/24와 192.168.9.0/24는 192.168.8.0/23으로 합칠 수 있다. 목적지가 둘 이상의 경로에 맞으면 접두어가 가장 긴 경로를 선택한다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["현대 서브네팅에서는 서브넷 수에서 2를 빼지 않는다. 2^{h} − 2는 일반 서브넷의 호스트 계산에 적용하며, 점대점 링크의 /31과 단일 주소를 뜻하는 /32는 별도로 해석한다."],
+          points: ["현대 서브네팅(Subnetting)에서는 서브넷 수에서 2를 빼지 않는다. 2^{h} − 2는 일반 서브넷의 호스트 계산에 적용하며, 점대점 링크(Point-to-Point Link)의 /31과 단일 주소를 뜻하는 /32는 별도로 해석한다."],
         },
       ],
     },
@@ -1563,7 +1563,7 @@ window.TOPICS["cs-subnetting"] = {
 
 window.TOPICS["cs-icmp"] = {
   id: "cs-icmp",
-  title: "ICMP와 네트워크 계층 프로토콜",
+  title: "ICMP와 네트워크 계층(Network Layer) 프로토콜",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "ICMP 메시지와 진단 원리를 익히고 그룹 관리 및 라우팅 프로토콜을 구분한다.",
@@ -1580,31 +1580,31 @@ window.TOPICS["cs-icmp"] = {
           rows: [
             ["Echo Request","8","응답 요청"],
             ["Echo Reply","0","요청 응답"],
-            ["도달 불가","3","전달 실패 통지"],
-            ["시간 초과","11","TTL 만료 등"],
-            ["Redirect","5","더 나은 다음 홉"],
-            ["매개변수 문제","12","헤더 문제 통지"],
+            ["도달 불가(Destination Unreachable)","3","전달 실패 통지"],
+            ["시간 초과(Time Exceeded)","11","TTL 만료 등"],
+            ["Redirect","5","더 나은 다음 홉(Next Hop)"],
+            ["매개변수 문제(Parameter Problem)","12","헤더 문제 통지"],
           ],
         },
         {
           kind: "concept",
           title: "진단과 그룹 관리",
-          points: ["**ping**은 Echo Request와 Echo Reply로 응답과 왕복 시간을 확인한다. 응답이 없어도 필터링 등 다른 원인이 있을 수 있다.","**traceroute**는 TTL을 1부터 늘려 탐사 패킷을 보낸다. 중간 라우터의 Time Exceeded로 홉을 확인한다. 최종 응답은 탐사 방식에 따라 달라지며, 전통적인 UDP 방식은 목적지의 Port Unreachable을 이용한다.","**IGMP**는 IPv4 호스트와 인접 라우터 사이에서 멀티캐스트 그룹 가입 여부를 관리한다."],
+          points: ["**ping**은 Echo Request와 Echo Reply로 응답과 왕복 시간(Round-Trip Time)을 확인한다. 응답이 없어도 필터링 등 다른 원인이 있을 수 있다.","**traceroute**는 TTL을 1부터 늘려 탐사 패킷을 보낸다. 중간 라우터의 Time Exceeded로 홉(Hop)을 확인한다. 최종 응답은 탐사 방식에 따라 달라지며, 전통적인 UDP 방식은 목적지의 Port Unreachable을 이용한다.","**IGMP**는 IPv4 호스트와 인접 라우터 사이에서 멀티캐스트 그룹(Multicast Group) 가입 여부를 관리한다."],
         },
         {
           kind: "table",
-          title: "라우팅 프로토콜",
+          title: "라우팅 프로토콜(Routing Protocol)",
           columns: ["프로토콜","방식","핵심"],
           rows: [
-            ["RIP","거리 벡터","홉 수 기준"],
-            ["OSPF","링크 상태","비용·최단 경로"],
-            ["BGP","경로 벡터","AS 간 정책"],
+            ["RIP","거리 벡터(Distance Vector)","홉 수 기준"],
+            ["OSPF","링크 상태(Link State)","비용·최단 경로"],
+            ["BGP","경로 벡터(Path Vector)","AS 간 정책"],
           ],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["RIP에서 도달 가능한 최대 메트릭은 15홉이고 16은 도달 불가다. OSPF는 링크 상태를 전파하고 최단 경로 트리를 계산한다.","BGP는 AS 경로와 여러 속성, 정책을 이용한다. ICMP는 IP에 실리며 TCP나 UDP 포트를 사용하지 않는다."],
+          points: ["RIP에서 도달 가능한 최대 메트릭(Metric)은 15홉이고 16은 도달 불가다. OSPF는 링크 상태(Link State)를 전파하고 최단 경로 트리(Shortest Path Tree)를 계산한다.","BGP는 AS 경로(AS Path)와 여러 속성, 정책을 이용한다. ICMP는 IP에 실리며 TCP나 UDP 포트를 사용하지 않는다."],
         },
       ],
     },
@@ -1736,7 +1736,7 @@ window.TOPICS["cs-icmp"] = {
 
 window.TOPICS["cs-error-flow-control"] = {
   id: "cs-error-flow-control",
-  title: "오류 제어와 흐름 제어",
+  title: "오류 제어(Error Control)와 흐름 제어(Flow Control)",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "검출·정정·재전송과 송신량 및 회선 사용 제어를 구별한다.",
@@ -1748,35 +1748,35 @@ window.TOPICS["cs-error-flow-control"] = {
       sections: [
         {
           kind: "table",
-          title: "오류 검출과 정정",
+          title: "오류 검출(Error Detection)과 정정(Error Correction)",
           columns: ["기법","방법","주된 목적"],
           rows: [
-            ["단일 패리티","1 개수의 홀짝","홀수 비트 오류 검출"],
+            ["단일 패리티(Single Parity)","1 개수의 홀짝","홀수 비트 오류 검출"],
             ["블록 합 검사","블록 단위 합","검사값 비교"],
-            ["CRC","다항식 나머지","버스트 오류 검출"],
-            ["체크섬","워드 합 활용","검사값 비교"],
-            ["해밍 부호","위치별 패리티","단일 비트 정정"],
+            ["CRC(Cyclic Redundancy Check)","다항식 나머지","버스트 오류(Burst Error) 검출"],
+            ["체크섬(Checksum)","워드 합 활용","검사값 비교"],
+            ["해밍 부호(Hamming Code)","위치별 패리티","단일 비트 정정"],
           ],
         },
         {
           kind: "concept",
           title: "검사값과 정정",
-          points: ["블록 합 방식은 여러 문자나 워드의 합 등으로 검사값을 만든다. 가로·세로 패리티를 함께 검사하는 방식은 2차원 패리티다.","인터넷 체크섬은 16비트 워드를 1의 보수 덧셈으로 더한 뒤 보수를 취한다. CRC의 나눗셈은 2를 법으로 하므로 뺄셈에 XOR를 사용한다.","**FEC**는 여분의 비트로 수신자가 재전송 없이 정정한다. 데이터 m비트와 패리티 r비트의 기본 해밍 부호는 2^{r} ≥ m+r+1을 만족해야 한다. 패리티 위치는 1, 2, 4, 8처럼 2의 거듭제곱이다."],
+          points: ["블록 합 방식은 여러 문자나 워드의 합 등으로 검사값을 만든다. 가로·세로 패리티를 함께 검사하는 방식은 2차원 패리티(Two-Dimensional Parity)다.","인터넷 체크섬(Internet Checksum)은 16비트 워드(Word)를 1의 보수(One's Complement) 덧셈으로 더한 뒤 보수를 취한다. CRC의 나눗셈은 2를 법으로 하므로 뺄셈에 XOR를 사용한다.","**FEC(Forward Error Correction)**는 여분의 비트로 수신자가 재전송 없이 정정한다. 데이터 m비트와 패리티 r비트의 기본 해밍 부호(Hamming Code)는 2^{r} ≥ m+r+1을 만족해야 한다. 패리티 위치는 1, 2, 4, 8처럼 2의 거듭제곱이다."],
         },
         {
           kind: "concept",
-          title: "재전송 방식",
-          points: ["**정지-대기 ARQ**는 한 프레임의 확인 응답을 기다리고 시간 초과 등의 경우 재전송한다.","**Go-Back-N**은 오류 또는 손실 지점부터 뒤따른 미확인 프레임까지 재전송한다. **선택적 재전송**은 필요한 프레임만 다시 보내고 순서가 어긋난 정상 프레임은 버퍼에 둘 수 있다.","적응적 ARQ는 회선 품질에 맞추어 프레임 길이 등 전송 조건을 조절한다."],
+          title: "재전송(Retransmission) 방식",
+          points: ["**정지-대기 ARQ(Stop-and-Wait ARQ)**는 한 프레임의 확인 응답(Acknowledgment)을 기다리고 시간 초과 등의 경우 재전송한다.","**Go-Back-N**은 오류 또는 손실 지점부터 뒤따른 미확인 프레임까지 재전송한다. **선택적 재전송(Selective Repeat)**은 필요한 프레임만 다시 보내고 순서가 어긋난 정상 프레임은 버퍼에 둘 수 있다.","적응적 ARQ(Adaptive ARQ)는 회선 품질에 맞추어 프레임 길이 등 전송 조건을 조절한다."],
         },
         {
           kind: "concept",
           title: "흐름·회선 제어",
-          points: ["흐름 제어의 정지-대기는 응답마다 하나씩 전송하고, 슬라이딩 윈도우는 확인을 기다리는 동안 허용 범위 안에서 계속 전송한다.","점대점 회선의 ENQ/ACK에서는 송신자가 준비 여부를 묻고 수신자가 ACK로 응답할 수 있다. 다중점 회선에서 **폴링**은 주국이 종국에게 주국으로 보낼 자료가 있는지 묻고 **셀렉션**은 종국이 받을 준비가 되었는지 확인한다."],
+          points: ["흐름 제어(Flow Control)의 정지-대기(Stop-and-Wait)는 응답마다 하나씩 전송하고, 슬라이딩 윈도우(Sliding Window)는 확인을 기다리는 동안 허용 범위 안에서 계속 전송한다.","점대점 회선(Point-to-Point Line)의 ENQ/ACK에서는 송신자가 준비 여부를 묻고 수신자가 ACK로 응답할 수 있다. 다중점 회선(Multipoint Line)에서 **폴링(Polling)**은 주국(Primary Station)이 종국(Secondary Station)에게 주국으로 보낼 자료가 있는지 묻고 **셀렉션(Selection)**은 종국이 받을 준비가 되었는지 확인한다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["단일 패리티는 짝수 개의 비트 반전을 검출할 수 없다. CRC 검사값 비교 자체는 오류 위치를 고치는 동작이 아니다.","흐름 제어는 수신기 과부하를 줄이고, ARQ는 오류·손실을 재전송으로 복구한다. 정지-대기라는 이름은 두 맥락에 모두 나온다."],
+          points: ["단일 패리티(Single Parity)는 짝수 개의 비트 반전을 검출할 수 없다. CRC 검사값 비교 자체는 오류 위치를 고치는 동작이 아니다.","흐름 제어(Flow Control)는 수신기 과부하를 줄이고, ARQ(Automatic Repeat Request)는 오류·손실을 재전송으로 복구한다. 정지-대기(Stop-and-Wait)라는 이름은 두 맥락에 모두 나온다."],
         },
       ],
     },
@@ -1908,7 +1908,7 @@ window.TOPICS["cs-error-flow-control"] = {
 
 window.TOPICS["cs-network-types"] = {
   id: "cs-network-types",
-  title: "네트워크 분류와 토폴로지",
+  title: "네트워크 분류와 토폴로지(Topology)",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "망의 규모와 연결 구조를 구분하고 공유 매체 접근 방식의 차이를 설명한다.",
@@ -1920,30 +1920,30 @@ window.TOPICS["cs-network-types"] = {
       sections: [
         {
           kind: "table",
-          title: "토폴로지 비교",
+          title: "토폴로지(Topology) 비교",
           columns: ["구조","연결","주요 특성"],
           rows: [
-            ["성형","중앙 장치","중앙 장애 영향 큼"],
-            ["버스","공유 백본","종단 장치 필요"],
-            ["링","고리","단절 영향 주의"],
-            ["트리","계층적 분기","상위 장애가 전파"],
-            ["완전 망형","모든 쌍 직접","비용·경로 다양성"],
+            ["성형(Star)","중앙 장치","중앙 장애 영향 큼"],
+            ["버스(Bus)","공유 백본(Backbone)","종단 장치 필요"],
+            ["링(Ring)","고리","단절 영향 주의"],
+            ["트리(Tree)","계층적 분기","상위 장애가 전파"],
+            ["완전 망형(Full Mesh)","모든 쌍 직접","비용·경로 다양성"],
           ],
         },
         {
           kind: "concept",
           title: "망의 범위와 역할",
-          points: ["LAN은 건물·캠퍼스 등 국지 범위, MAN은 도시권, WAN은 지역이나 국가에 걸친 광역망이다. 경계는 서비스 범위에 따른 개념적 구분이다.","클라이언트-서버는 서버에 서비스 역할을 두고 클라이언트가 요청한다. P2P는 피어들이 자원 제공자와 이용자 역할을 모두 할 수 있다.","완전 망형에서 n개 노드 사이의 양방향 링크는 n(n−1)/2개이며 한 노드의 포트는 n−1개 필요하다."],
+          points: ["LAN은 건물·캠퍼스 등 국지 범위, MAN은 도시권, WAN은 지역이나 국가에 걸친 광역망(Wide Area Network)이다. 경계는 서비스 범위에 따른 개념적 구분이다.","클라이언트-서버(Client–Server)는 서버에 서비스 역할을 두고 클라이언트가 요청한다. P2P(Peer-to-Peer)는 피어들이 자원 제공자와 이용자 역할을 모두 할 수 있다.","완전 망형(Full Mesh)에서 n개 노드 사이의 양방향 링크는 n(n−1)/2개이며 한 노드의 포트는 n−1개 필요하다."],
         },
         {
           kind: "concept",
-          title: "공유 매체 접근",
-          points: ["**CSMA/CD**는 매체를 감지해 전송하고, 충돌을 검출하면 전송을 중단한 뒤 임의 대기 후 재시도한다. 공유형 반이중 이더넷이 대표적이다.","**CSMA/CA**는 무선에서 매체 감지와 임의 대기 등으로 충돌 가능성을 줄인다. ACK로 전송 성공을 확인하고 RTS/CTS를 선택적으로 사용할 수 있다.","토큰 링과 토큰 버스는 토큰 보유 노드만 송신한다. 토큰 버스는 물리적 버스 위에서 토큰이 논리적 링 순서로 돈다."],
+          title: "공유 매체(Shared Medium) 접근",
+          points: ["**CSMA/CD**는 매체를 감지해 전송하고, 충돌을 검출하면 전송을 중단한 뒤 임의 대기 후 재시도한다. 공유형 반이중(Half-Duplex) 이더넷(Ethernet)이 대표적이다.","**CSMA/CA**는 무선에서 매체 감지와 임의 대기 등으로 충돌 가능성을 줄인다. ACK로 전송 성공을 확인하고 RTS/CTS를 선택적으로 사용할 수 있다.","토큰 링(Token Ring)과 토큰 버스(Token Bus)는 토큰 보유 노드만 송신한다. 토큰 버스는 물리적 버스 위에서 토큰이 논리적 링 순서로 돈다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["성형에서 한 단말의 가지가 끊기면 해당 단말에 영향이 집중되지만 중앙 장치 장애는 연결된 다수에 영향을 준다.","전이중 스위치 이더넷에서는 CSMA/CD를 사용하지 않는다. CSMA/CA도 충돌 가능성을 완전히 제거하지는 않는다."],
+          points: ["성형(Star)에서 한 단말의 가지가 끊기면 해당 단말에 영향이 집중되지만 중앙 장치 장애는 연결된 다수에 영향을 준다.","전이중(Full-Duplex) 스위치 이더넷에서는 CSMA/CD를 사용하지 않는다. CSMA/CA도 충돌 가능성을 완전히 제거하지는 않는다."],
         },
       ],
     },
@@ -2087,28 +2087,28 @@ window.TOPICS["cs-network-devices"] = {
       sections: [
         {
           kind: "table",
-          title: "계층과 도메인",
-          columns: ["장비","계층","충돌 영역","방송 영역"],
+          title: "계층과 도메인(Domain)",
+          columns: ["장비","계층","충돌 영역(Collision Domain)","방송 영역(Broadcast Domain)"],
           rows: [
-            ["리피터·허브","1","공유","공유"],
-            ["브리지·스위치","2","포트별 분리","VLAN별 공유"],
-            ["라우터","3","분리","인터페이스별 분리"],
+            ["리피터(Repeater)·허브(Hub)","1","공유","공유"],
+            ["브리지(Bridge)·스위치(Switch)","2","포트별 분리","VLAN별 공유"],
+            ["라우터(Router)","3","분리","인터페이스별 분리"],
           ],
         },
         {
           kind: "concept",
-          title: "신호와 프레임",
-          points: ["리피터는 물리 신호를 재생한다. 허브는 다중 포트 리피터로, 받은 신호를 다른 포트들에 반복한다.","브리지와 스위치는 수신 프레임의 **출발지 MAC**과 수신 포트를 학습한다. 목적지 MAC이 알려져 있으면 해당 포트로 전달하며, 수신 포트와 같으면 걸러 낸다.","목적지 MAC을 모를 때의 유니캐스트와 브로드캐스트는 일반적으로 같은 VLAN의 다른 전달 가능 포트로 플러딩한다."],
+          title: "신호와 프레임(Frame)",
+          points: ["리피터(Repeater)는 물리 신호를 재생한다. 허브(Hub)는 다중 포트 리피터로, 받은 신호를 다른 포트들에 반복한다.","브리지(Bridge)와 스위치(Switch)는 수신 프레임의 **출발지 MAC(Source MAC)**과 수신 포트를 학습한다. 목적지 MAC(Destination MAC)이 알려져 있으면 해당 포트로 전달하며, 수신 포트와 같으면 걸러 낸다.","목적지 MAC을 모를 때의 유니캐스트(Unicast)와 브로드캐스트(Broadcast)는 일반적으로 같은 VLAN의 다른 전달 가능 포트로 플러딩(Flooding)한다."],
         },
         {
           kind: "concept",
-          title: "라우터와 상위 장비",
-          points: ["라우터는 목적지 IP와 라우팅 테이블을 보고 다음 홉 또는 출력 인터페이스를 선택한다. 맞는 경로가 여러 개면 가장 긴 접두어를 우선한다.","L4 스위치는 IP뿐 아니라 TCP·UDP 포트 등 전송 계층 정보를 이용해 트래픽을 분류하거나 부하를 분산할 수 있다.","게이트웨이는 서로 다른 체계 사이의 프로토콜이나 데이터 표현을 변환할 수 있다. 호스트의 기본 게이트웨이는 다른 IP 망으로 보낼 때 쓰는 라우터를 뜻한다."],
+          title: "라우터(Router)와 상위 장비",
+          points: ["라우터는 목적지 IP와 라우팅 테이블(Routing Table)을 보고 다음 홉(Next Hop) 또는 출력 인터페이스를 선택한다. 맞는 경로가 여러 개면 가장 긴 접두어를 우선한다.","L4 스위치는 IP뿐 아니라 TCP·UDP 포트 등 전송 계층(Transport Layer) 정보를 이용해 트래픽을 분류하거나 부하를 분산할 수 있다.","게이트웨이(Gateway)는 서로 다른 체계 사이의 프로토콜이나 데이터 표현을 변환할 수 있다. 호스트의 기본 게이트웨이(Default Gateway)는 다른 IP 망으로 보낼 때 쓰는 라우터를 뜻한다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["스위치는 충돌 영역을 포트별로 나누며 전이중 링크에서는 충돌이 발생하지 않는다. 기본 L2 스위치에서 같은 VLAN의 브로드캐스트는 전달된다.","라우터는 일반적인 L2 브로드캐스트를 다른 인터페이스로 넘기지 않는다. VLAN을 나누면 한 스위치에서도 여러 브로드캐스트 영역이 생긴다."],
+          points: ["스위치는 충돌 영역(Collision Domain)을 포트별로 나누며 전이중(Full-Duplex) 링크에서는 충돌이 발생하지 않는다. 기본 L2 스위치에서 같은 VLAN의 브로드캐스트는 전달된다.","라우터는 일반적인 L2 브로드캐스트를 다른 인터페이스로 넘기지 않는다. VLAN을 나누면 한 스위치에서도 여러 브로드캐스트 영역(Broadcast Domain)이 생긴다."],
         },
       ],
     },
@@ -2240,7 +2240,7 @@ window.TOPICS["cs-network-devices"] = {
 
 window.TOPICS["cs-lan"] = {
   id: "cs-lan",
-  title: "근거리 통신망과 무선",
+  title: "근거리 통신망(Local Area Network)과 무선",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "IEEE 802 계열과 이더넷 표기를 익히고 무선 접속 및 근거리 무선 기술을 비교한다.",
@@ -2255,42 +2255,42 @@ window.TOPICS["cs-lan"] = {
           title: "IEEE 802 계열",
           columns: ["규격","대상"],
           rows: [
-            ["802.3","이더넷"],
-            ["802.11","무선 LAN"],
+            ["802.3","이더넷(Ethernet)"],
+            ["802.11","무선 LAN(Wireless LAN)"],
             ["802.15","근거리 무선 계열"],
-            ["802.16","광대역 무선 접속"],
+            ["802.16","광대역 무선 접속(Broadband Wireless Access)"],
           ],
         },
         {
           kind: "table",
-          title: "이더넷 표기 예",
+          title: "이더넷(Ethernet) 표기 예",
           columns: ["규격","속도","매체"],
           rows: [
-            ["10BASE-T","10 Mbps","꼬임선"],
+            ["10BASE-T","10 Mbps","꼬임선(Twisted Pair)"],
             ["100BASE-TX","100 Mbps","꼬임선"],
             ["1000BASE-T","1 Gbps","꼬임선"],
-            ["1000BASE-SX","1 Gbps","다중모드 광섬유"],
+            ["1000BASE-SX","1 Gbps","다중모드 광섬유(Multimode Optical Fiber)"],
           ],
         },
         {
           kind: "concept",
-          title: "무선 LAN",
-          points: ["802.11은 기본적으로 **CSMA/CA**를 사용한다. 무선 경쟁 중 임의 대기와 ACK를 이용하고, RTS/CTS는 숨은 단말 문제 완화에 사용할 수 있다.","**SSID**는 무선 네트워크를 식별하는 이름이다. WPA2·WPA3는 무선 LAN 보안 체계이며 WPA3-Personal은 SAE로 인증한다."],
+          title: "무선 LAN(Wireless LAN)",
+          points: ["802.11은 기본적으로 **CSMA/CA**를 사용한다. 무선 경쟁 중 임의 대기와 ACK를 이용하고, RTS/CTS는 숨은 단말 문제(Hidden Terminal Problem) 완화에 사용할 수 있다.","**SSID(Service Set Identifier)**는 무선 네트워크를 식별하는 이름이다. WPA2·WPA3는 무선 LAN 보안 체계이며 WPA3-Personal은 SAE로 인증한다."],
         },
         {
           kind: "table",
           title: "근거리 무선 기술",
           columns: ["기술","핵심","예"],
           rows: [
-            ["블루투스","개인 영역 연결","이어폰·센서"],
+            ["블루투스(Bluetooth)","개인 영역 연결","이어폰·센서"],
             ["NFC","수 cm 근접 통신","태그·결제"],
-            ["지그비","저전력·저속","센서 메시망"],
+            ["지그비(Zigbee)","저전력·저속","센서 메시망(Mesh Network)"],
           ],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["이더넷 표기의 앞 숫자는 Mbps 기준 속도, BASE는 베이스밴드, 10BASE-T와 1000BASE-T의 T는 꼬임선을 뜻한다.","블루투스는 역사적으로 IEEE 802.15.1에 대응하며 규격은 Bluetooth SIG가 관리한다. 지그비는 IEEE 802.15.4의 물리·MAC 계층 위에 상위 기능을 더한다.","802.16은 광대역 무선 접속 계열로 WiMAX와 관련된다. 802.11 무선 LAN과 구분한다."],
+          points: ["이더넷(Ethernet) 표기의 앞 숫자는 Mbps 기준 속도, BASE는 베이스밴드(Baseband), 10BASE-T와 1000BASE-T의 T는 꼬임선(Twisted Pair)을 뜻한다.","블루투스(Bluetooth)는 역사적으로 IEEE 802.15.1에 대응하며 규격은 Bluetooth SIG가 관리한다. 지그비(Zigbee)는 IEEE 802.15.4의 물리·MAC 계층 위에 상위 기능을 더한다.","802.16은 광대역 무선 접속(Broadband Wireless Access) 계열로 WiMAX와 관련된다. 802.11 무선 LAN과 구분한다."],
         },
       ],
     },
@@ -2422,7 +2422,7 @@ window.TOPICS["cs-lan"] = {
 
 window.TOPICS["cs-ubiquitous"] = {
   id: "cs-ubiquitous",
-  title: "유비쿼터스와 4차 산업혁명",
+  title: "유비쿼터스(Ubiquitous)와 4차 산업혁명",
   subject: "cs",
   path: ["컴퓨터일반", "데이터 통신과 네트워크"],
   summary: "센싱·연결·데이터 처리 기술의 역할을 구분하고 대표 개념을 적용한다.",
@@ -2435,27 +2435,27 @@ window.TOPICS["cs-ubiquitous"] = {
         {
           kind: "concept",
           title: "유비쿼터스와 사물 연결",
-          points: ["유비쿼터스 컴퓨팅은 일상 환경에 컴퓨팅을 내장해 시간과 장소의 제약을 줄인다. **IoT**는 사물에 센서·제어·통신 기능을 부여하고 네트워크로 연결한다.","**RFID**는 태그와 리더가 전파로 식별 정보를 교환한다. 수동 태그는 보통 리더의 전자기 에너지를 이용한다. **NFC**는 매우 가까운 거리의 태그 읽기와 기기 간 통신 등에 이용된다.","**USN**은 여러 센서 노드로 환경 정보를 수집·전달하는 센서 네트워크다. RFID가 개체 식별에 자주 쓰이는 반면 USN은 환경 상태 센싱에 초점을 둔다."],
+          points: ["유비쿼터스 컴퓨팅(Ubiquitous Computing)은 일상 환경에 컴퓨팅을 내장해 시간과 장소의 제약을 줄인다. **IoT(Internet of Things)**는 사물에 센서·제어·통신 기능을 부여하고 네트워크로 연결한다.","**RFID(Radio-Frequency Identification)**는 태그와 리더가 전파로 식별 정보를 교환한다. 수동 태그(Passive Tag)는 보통 리더의 전자기 에너지를 이용한다. **NFC(Near Field Communication)**는 매우 가까운 거리의 태그 읽기와 기기 간 통신 등에 이용된다.","**USN(Ubiquitous Sensor Network)**은 여러 센서 노드로 환경 정보를 수집·전달하는 센서 네트워크다. RFID가 개체 식별에 자주 쓰이는 반면 USN은 환경 상태 센싱에 초점을 둔다."],
         },
         {
           kind: "concept",
-          title: "클라우드 서비스와 배포",
-          points: ["**IaaS**는 가상 서버·저장소·네트워크 같은 기반 자원을 제공한다. 사용자는 일반적으로 운영체제와 응용을 관리한다.","**PaaS**는 응용 개발·배포 플랫폼을 제공하며 **SaaS**는 완성된 응용을 서비스로 제공한다.","배포 모델은 **공용**(일반 이용자 대상), **사설**(한 조직 전용), **커뮤니티**(공통 요구 조직 공동), **하이브리드**(독립된 둘 이상의 클라우드를 데이터·응용 이동이 가능하도록 연결)로 구분한다."],
+          title: "클라우드 서비스(Cloud Services)와 배포",
+          points: ["**IaaS(Infrastructure as a Service)**는 가상 서버·저장소·네트워크 같은 기반 자원을 제공한다. 사용자는 일반적으로 운영체제와 응용을 관리한다.","**PaaS(Platform as a Service)**는 응용 개발·배포 플랫폼을 제공하며 **SaaS(Software as a Service)**는 완성된 응용을 서비스로 제공한다.","배포 모델(Deployment Model)은 **공용(Public Cloud)**(일반 이용자 대상), **사설(Private Cloud)**(한 조직 전용), **커뮤니티(Community Cloud)**(공통 요구 조직 공동), **하이브리드(Hybrid Cloud)**(독립된 둘 이상의 클라우드를 데이터·응용 이동이 가능하도록 연결)로 구분한다."],
         },
         {
           kind: "concept",
-          title: "빅데이터와 인공지능",
-          points: ["빅데이터의 **3V**는 규모(Volume), 속도(Velocity), 다양성(Variety)이다. 대표적인 **5V** 정리에서는 신뢰성(Veracity)과 가치(Value)를 더한다.","하둡의 **HDFS**는 분산 저장을, **MapReduce**는 분산 처리를 맡는다. Map이 중간 키-값 쌍을 만들면 셔플·정렬로 키별 그룹을 구성하고 Reduce가 집계한다.","인공지능은 지능적 작업을 수행하는 기술의 상위 범주다. 머신러닝은 데이터에서 패턴을 학습하며, 딥러닝은 다층 신경망을 활용하는 머신러닝의 한 분야다."],
+          title: "빅데이터(Big Data)와 인공지능(Artificial Intelligence)",
+          points: ["빅데이터의 **3V**는 규모(Volume), 속도(Velocity), 다양성(Variety)이다. 대표적인 **5V** 정리에서는 신뢰성(Veracity)과 가치(Value)를 더한다.","하둡(Hadoop)의 **HDFS**는 분산 저장(Distributed Storage)을, **MapReduce**는 분산 처리(Distributed Processing)를 맡는다. Map이 중간 키-값 쌍을 만들면 셔플·정렬로 키별 그룹을 구성하고 Reduce가 집계한다.","인공지능은 지능적 작업을 수행하는 기술의 상위 범주다. 머신러닝(Machine Learning)은 데이터에서 패턴을 학습하며, 딥러닝(Deep Learning)은 다층 신경망(Neural Network)을 활용하는 머신러닝의 한 분야다."],
         },
         {
           kind: "concept",
-          title: "분산 처리와 가상 환경",
-          points: ["블록체인은 거래 등을 블록으로 묶고 해시로 연결해 여러 참여자가 공유하는 원장 기술이다. 합의 방식은 참여자들이 기록 상태를 맞추는 데 쓰인다.","**엣지**는 데이터 발생 지점이나 그 인근에서 처리해 지연과 전송량을 줄인다. **포그**는 엣지와 중앙 클라우드 사이의 게이트웨이 등 중간 노드에도 처리 기능을 분산한다.","메타버스는 이용자가 상호작용하는 디지털 공간의 개념이다. **디지털 트윈**은 실제 대상의 상태 데이터를 반영하는 디지털 모델로 관측·예측·시뮬레이션에 활용된다."],
+          title: "분산 처리(Distributed Processing)와 가상 환경",
+          points: ["블록체인(Blockchain)은 거래 등을 블록으로 묶고 해시로 연결해 여러 참여자가 공유하는 원장 기술이다. 합의 방식(Consensus Mechanism)은 참여자들이 기록 상태를 맞추는 데 쓰인다.","**엣지(Edge Computing)**는 데이터 발생 지점이나 그 인근에서 처리해 지연과 전송량을 줄인다. **포그(Fog Computing)**는 엣지와 중앙 클라우드 사이의 게이트웨이 등 중간 노드에도 처리 기능을 분산한다.","메타버스(Metaverse)는 이용자가 상호작용하는 디지털 공간의 개념이다. **디지털 트윈(Digital Twin)**은 실제 대상의 상태 데이터를 반영하는 디지털 모델로 관측·예측·시뮬레이션에 활용된다."],
         },
         {
           kind: "tip",
           title: "시험 포인트",
-          points: ["5G의 대표 이용 시나리오는 **eMBB**(향상된 모바일 광대역), **URLLC**(초고신뢰·저지연), **mMTC**(대규모 사물 통신)다.","사설 배포 모델은 사용 조직이 전용이라는 뜻이다. 사설 클라우드의 물리적 위치는 조직 내부 또는 외부일 수 있다.","블록체인의 해시 연결은 사후 변경 탐지를 돕는다. 기록된 입력 자체가 사실인지 보장하려면 별도의 검증이 필요하다."],
+          points: ["5G의 대표 이용 시나리오는 **eMBB(Enhanced Mobile Broadband)**(향상된 모바일 광대역), **URLLC(Ultra-Reliable and Low-Latency Communications)**(초고신뢰·저지연), **mMTC(Massive Machine Type Communications)**(대규모 사물 통신)다.","사설 배포 모델은 사용 조직이 전용이라는 뜻이다. 사설 클라우드(Private Cloud)의 물리적 위치는 조직 내부 또는 외부일 수 있다.","블록체인(Blockchain)의 해시 연결은 사후 변경 탐지를 돕는다. 기록된 입력 자체가 사실인지 보장하려면 별도의 검증이 필요하다."],
         },
       ],
     },

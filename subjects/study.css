@@ -234,3 +234,7 @@ sub, sup { font-size: .72em; line-height: 0; }
 
 /* 긴 IPv6 주소·식별자 등 끊을 곳 없는 문자열이 좁은 화면에서 넘치지 않도록 */
 #study-body .ox-q, #study-body .quiz-q, #study-body .option, #study-body .memo-text, #study-body .tip { overflow-wrap: anywhere; }
+
+/* 한글 용어 옆 영어 병기 */
+.en-t { color: var(--muted); font-size: .86em; font-weight: 500; }
+.cmp .en-t { display: block; font-size: .8em; }

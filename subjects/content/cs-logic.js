@@ -3,7 +3,7 @@ window.TOPICS = window.TOPICS || {};
 
 window.TOPICS["cs-boolean"] = {
   "id": "cs-boolean",
-  "title": "논리 게이트와 불 대수",
+  "title": "논리 게이트(Logic Gate)와 불 대수(Boolean Algebra)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -18,7 +18,7 @@ window.TOPICS["cs-boolean"] = {
       "sections": [
         {
           "kind": "table",
-          "title": "기본 게이트",
+          "title": "기본 게이트(Gate)",
           "columns": [
             "AB",
             "AND",
@@ -54,7 +54,7 @@ window.TOPICS["cs-boolean"] = {
         },
         {
           "kind": "table",
-          "title": "반전과 배타 논리",
+          "title": "반전(Inversion)과 배타 논리",
           "columns": [
             "AB",
             "NAND",
@@ -90,25 +90,25 @@ window.TOPICS["cs-boolean"] = {
         },
         {
           "kind": "concept",
-          "title": "기호와 논리식",
+          "title": "기호와 논리식(Logic Expression)",
           "points": [
-            "AND는 곱 AB, OR는 합 A + B, NOT은 A′로 쓴다. 회로 기호의 출력 쪽 작은 원은 출력 반전을 뜻한다.",
+            "AND는 곱 AB, OR는 합 A + B, NOT은 A′로 쓴다. 회로 기호의 출력 쪽 작은 원은 출력 반전(Output Inversion)을 뜻한다.",
             "NAND는 (AB)′, NOR는 (A + B)′다. XOR는 A ⊕ B = A′B + AB′, XNOR는 (A ⊕ B)′ = AB + A′B′다. 회로도의 XOR 기호에는 OR 모양의 입력 쪽에 곡선이 하나 더 있다."
           ]
         },
         {
           "kind": "concept",
-          "title": "불 대수 법칙",
+          "title": "불 대수(Boolean Algebra) 법칙",
           "points": [
-            "흡수 법칙은 A + AB = A와 A(A + B) = A다. 분배 법칙은 A(B + C) = AB + AC뿐 아니라 A + BC = (A + B)(A + C)도 성립한다.",
-            "드모르간 법칙은 (AB)′ = A′ + B′, (A + B)′ = A′B′다. 쌍대식은 곱과 합, 0과 1을 서로 맞바꾸어 얻으며 변수와 보수는 유지한다."
+            "흡수 법칙(Absorption Law)은 A + AB = A와 A(A + B) = A다. 분배 법칙(Distributive Law)은 A(B + C) = AB + AC뿐 아니라 A + BC = (A + B)(A + C)도 성립한다.",
+            "드모르간 법칙(De Morgan’s Laws)은 (AB)′ = A′ + B′, (A + B)′ = A′B′다. 쌍대식(Dual Expression)은 곱과 합, 0과 1을 서로 맞바꾸어 얻으며 변수와 보수(Complement)는 유지한다."
           ]
         },
         {
           "kind": "concept",
-          "title": "범용 게이트",
+          "title": "범용 게이트(Universal Gate)",
           "points": [
-            "NAND만으로 NOT, AND, OR를 만들 수 있다. 입력을 묶으면 NOT, NAND 출력을 한 번 더 반전하면 AND, 두 입력을 각각 반전한 뒤 NAND에 넣으면 OR다.",
+            "NAND만으로 NOT, AND, OR를 만들 수 있다. 입력을 묶으면 NOT, NAND 출력을 한 번 더 반전(Inversion)하면 AND, 두 입력을 각각 반전한 뒤 NAND에 넣으면 OR다.",
             "NOR도 단독으로 범용이다. 입력을 묶으면 NOT, NOR 출력을 반전하면 OR, 두 입력을 반전해 NOR에 넣으면 AND다."
           ]
         },
@@ -116,8 +116,8 @@ window.TOPICS["cs-boolean"] = {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "반전을 괄호 안으로 옮길 때 각각을 반전하고 AND와 OR를 바꾼다.",
-            "불 대수의 A + A = A와 A + A′ = 1을 산술 덧셈으로 해석하지 않는다."
+            "반전(Inversion)을 괄호 안으로 옮길 때 각각을 반전하고 AND와 OR를 바꾼다.",
+            "불 대수(Boolean Algebra)의 A + A = A와 A + A′ = 1을 산술 덧셈으로 해석하지 않는다."
           ]
         }
       ]
@@ -275,7 +275,7 @@ window.TOPICS["cs-boolean"] = {
 
 window.TOPICS["cs-kmap"] = {
   "id": "cs-kmap",
-  "title": "논리식 간소화와 카르노 맵",
+  "title": "논리식 간소화(Logic Minimization)와 카르노 맵(Karnaugh Map)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -290,7 +290,7 @@ window.TOPICS["cs-kmap"] = {
       "sections": [
         {
           "kind": "table",
-          "title": "표준형",
+          "title": "표준형(Canonical Form)",
           "columns": [
             "구분",
             "항",
@@ -299,33 +299,33 @@ window.TOPICS["cs-kmap"] = {
           ],
           "rows": [
             [
-              "최소항",
+              "최소항(Minterm)",
               "모든 변수의 곱",
               "1",
-              "SOP"
+              "SOP(Sum of Products)"
             ],
             [
-              "최대항",
+              "최대항(Maxterm)",
               "모든 변수의 합",
               "0",
-              "POS"
+              "POS(Product of Sums)"
             ]
           ],
           "note": "표준 SOP는 1인 행의 최소항을 OR하고 표준 POS는 0인 행의 최대항을 AND한다. 간소화한 식의 개별 항에는 일부 변수가 빠질 수 있다."
         },
         {
           "kind": "concept",
-          "title": "항 번호와 극성",
+          "title": "항 번호와 극성(Polarity)",
           "points": [
-            "변수 ABC는 A를 최상위 비트로 본다. 예를 들어 101은 번호 5다.",
-            "최소항 m_{5}는 AB′C로 그 행에서만 1이다. 최대항 M_{5}는 A′ + B + C′로 그 행에서만 0이다."
+            "변수 ABC는 A를 최상위 비트(Most Significant Bit)로 본다. 예를 들어 101은 번호 5다.",
+            "최소항(Minterm) m_{5}는 AB′C로 그 행에서만 1이다. 최대항(Maxterm) M_{5}는 A′ + B + C′로 그 행에서만 0이다."
           ]
         },
         {
           "kind": "concept",
-          "title": "2~4변수 카르노 맵",
+          "title": "2~4변수 카르노 맵(Karnaugh Map)",
           "points": [
-            "2변수는 2×2, 3변수는 2×4, 4변수는 4×4를 쓴다. 두 비트를 쓰는 축에는 00, 01, 11, 10의 그레이 순서를 적용한다.",
+            "2변수는 2×2, 3변수는 2×4, 4변수는 4×4를 쓴다. 두 비트를 쓰는 축에는 00, 01, 11, 10의 그레이 순서(Gray Code Order)를 적용한다.",
             "상하단과 좌우단은 이어지며 대각선만 닿는 칸은 인접하지 않는다. 직사각형을 이루는 2의 거듭제곱 개 칸을 묶고 필요한 경우 겹칠 수 있다.",
             "SOP는 1을 덮되 0을 포함하지 않고, POS는 0을 덮되 1을 포함하지 않는다. 묶음 안에서 변하는 변수를 지우고 일정한 변수만 남긴다."
           ]
@@ -339,18 +339,18 @@ window.TOPICS["cs-kmap"] = {
         },
         {
           "kind": "concept",
-          "title": "무관 조건과 POS 극성",
+          "title": "무관 조건(Don't Care)과 POS 극성(Polarity)",
           "points": [
             "무관 조건 X는 필요한 묶음을 확장할 때만 포함하면 된다. SOP에서는 1처럼, POS에서는 0처럼 활용하며 모든 X를 덮을 필요는 없다.",
-            "POS의 한 묶음은 그 칸에서 0인 합 항을 만든다. 변수가 0으로 일정하면 원변수, 1로 일정하면 보수 변수를 쓴다."
+            "POS의 한 묶음은 그 칸에서 0인 합 항(Sum Term)을 만든다. 변수가 0으로 일정하면 원변수, 1로 일정하면 보수 변수(Complemented Variable)를 쓴다."
           ]
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "무조건 가장 큰 묶음부터 고르면 최소 식이 보장되는 것은 아니다. 필수 주항으로 먼저 덮고 남은 칸을 적은 항과 리터럴로 덮는다.",
-            "SOP에서 변수 0은 보수, POS에서 변수 0은 원변수로 읽는다."
+            "무조건 가장 큰 묶음부터 고르면 최소 식이 보장되는 것은 아니다. 필수 주항(Essential Prime Implicant)으로 먼저 덮고 남은 칸을 적은 항과 리터럴(Literal)로 덮는다.",
+            "SOP에서 변수 0은 보수(Complement), POS에서 변수 0은 원변수로 읽는다."
           ]
         }
       ]
@@ -508,7 +508,7 @@ window.TOPICS["cs-kmap"] = {
 
 window.TOPICS["cs-comb-circuit"] = {
   "id": "cs-comb-circuit",
-  "title": "조합 논리회로",
+  "title": "조합 논리회로(Combinational Logic Circuit)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -527,32 +527,32 @@ window.TOPICS["cs-comb-circuit"] = {
           "columns": [
             "회로",
             "합·차",
-            "올림·빌림"
+            "올림(Carry)·빌림(Borrow)"
           ],
           "rows": [
             [
-              "반가산기",
+              "반가산기(Half Adder)",
               "A ⊕ B",
               "AB"
             ],
             [
-              "반감산기 A − B",
+              "반감산기(Half Subtractor) A − B",
               "A ⊕ B",
               "A′B"
             ],
             [
-              "전가산기",
+              "전가산기(Full Adder)",
               "A ⊕ B ⊕ C",
               "AB + C(A ⊕ B)"
             ]
           ],
-          "note": "전가산기의 C는 하위 자리에서 올라오는 입력 캐리다."
+          "note": "전가산기의 C는 하위 자리에서 올라오는 입력 캐리(Carry-in)다."
         },
         {
           "kind": "concept",
-          "title": "병렬가산기와 비교기",
+          "title": "병렬가산기(Parallel Adder)와 비교기(Comparator)",
           "points": [
-            "병렬가산기는 각 비트 자리의 가산기를 연결한다. 리플 캐리 방식에서는 하위 자리의 출력 캐리를 다음 자리의 입력 캐리로 보내므로 캐리 전파 지연이 있다.",
+            "병렬가산기는 각 비트 자리의 가산기를 연결한다. 리플 캐리(Ripple Carry) 방식에서는 하위 자리의 출력 캐리를 다음 자리의 입력 캐리로 보내므로 캐리 전파 지연(Carry Propagation Delay)이 있다.",
             "크기 비교기는 A와 B의 대소·동등 관계를 출력한다. 여러 비트에서 처음 다른 최상위 자리가 대소를 결정하며 1비트 동등 출력에는 XNOR를 쓸 수 있다."
           ]
         },
@@ -566,43 +566,43 @@ window.TOPICS["cs-comb-circuit"] = {
           ],
           "rows": [
             [
-              "디코더",
+              "디코더(Decoder)",
               "n → 2^{n}",
               "코드에 맞는 선"
             ],
             [
-              "인코더",
+              "인코더(Encoder)",
               "2^{n} → n",
               "활성 선의 코드"
             ],
             [
-              "MUX",
+              "MUX(Multiplexer)",
               "2^{n} → 1",
               "입력 하나 선택"
             ],
             [
-              "DEMUX",
+              "DEMUX(Demultiplexer)",
               "1 → 2^{n}",
               "출력 경로 선택"
             ]
           ],
-          "note": "MUX와 DEMUX의 화살표는 데이터 선만 센 것이다. 각각 선택선이 n개 필요하다."
+          "note": "MUX와 DEMUX의 화살표는 데이터 선만 센 것이다. 각각 선택선(Select Line)이 n개 필요하다."
         },
         {
           "kind": "concept",
-          "title": "선택 동작과 패리티",
+          "title": "선택 동작과 패리티(Parity)",
           "points": [
-            "일반 인코더는 한 입력만 활성이라고 가정한다. 여러 입력이 활성일 수 있으면 우선순위 인코더가 정해진 우선순위로 하나를 고른다.",
-            "2:1 MUX에서 선택 비트 S가 0이면 D_{0}, 1이면 D_{1}을 내보낸다. 식은 S′D_{0} + SD_{1}이다.",
-            "짝수 패리티 발생기는 모든 데이터 비트를 XOR해 패리티 비트를 구한다. 홀수 패리티 비트는 이 출력을 반전한다."
+            "일반 인코더(Encoder)는 한 입력만 활성이라고 가정한다. 여러 입력이 활성일 수 있으면 우선순위 인코더(Priority Encoder)가 정해진 우선순위로 하나를 고른다.",
+            "2:1 MUX에서 선택 비트(Select Bit) S가 0이면 D_{0}, 1이면 D_{1}을 내보낸다. 식은 S′D_{0} + SD_{1}이다.",
+            "짝수 패리티 발생기(Even Parity Generator)는 모든 데이터 비트를 XOR해 패리티 비트(Parity Bit)를 구한다. 홀수 패리티 비트는 이 출력을 반전한다."
           ]
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "전가산기의 캐리 출력은 세 입력 중 두 개 이상이 1이면 1이다. 반가산기에는 캐리 입력이 없다.",
-            "디코더는 입력 코드에 대응하는 선을 활성화한다. MUX는 선택된 선의 데이터 값을 출력한다."
+            "전가산기(Full Adder)의 캐리 출력(Carry-out)은 세 입력 중 두 개 이상이 1이면 1이다. 반가산기(Half Adder)에는 캐리 입력(Carry-in)이 없다.",
+            "디코더(Decoder)는 입력 코드에 대응하는 선을 활성화한다. MUX는 선택된 선의 데이터 값을 출력한다."
           ]
         }
       ]
@@ -760,7 +760,7 @@ window.TOPICS["cs-comb-circuit"] = {
 
 window.TOPICS["cs-seq-circuit"] = {
   "id": "cs-seq-circuit",
-  "title": "순서 논리회로",
+  "title": "순서 논리회로(Sequential Logic Circuit)",
   "subject": "cs",
   "path": [
     "컴퓨터일반",
@@ -775,15 +775,15 @@ window.TOPICS["cs-seq-circuit"] = {
       "sections": [
         {
           "kind": "concept",
-          "title": "래치와 플립플롭",
+          "title": "래치(Latch)와 플립플롭(Flip-Flop)",
           "points": [
-            "순서 논리회로는 저장된 상태와 입력에 따라 다음 상태를 정한다. 래치는 인에이블의 활성 레벨 동안 입력에 반응하고 에지 트리거 플립플롭은 지정된 상승 또는 하강 에지에서 입력을 받아들인다.",
-            "이 단원에서 RS는 활성 1인 NOR형을 기준으로 한다. Q는 현재 상태, Q+는 다음 상태다."
+            "순서 논리회로(Sequential Logic Circuit)는 저장된 상태와 입력에 따라 다음 상태(Next State)를 정한다. 래치는 인에이블(Enable)의 활성 레벨 동안 입력에 반응하고 에지 트리거(Edge-Triggered) 플립플롭은 지정된 상승 또는 하강 에지(Rising or Falling Edge)에서 입력을 받아들인다.",
+            "이 단원에서 RS는 활성 1(Active High)인 NOR형을 기준으로 한다. Q는 현재 상태(Present State), Q+는 다음 상태다."
           ]
         },
         {
           "kind": "table",
-          "title": "특성표와 특성식",
+          "title": "특성표(Characteristic Table)와 특성식(Characteristic Equation)",
           "columns": [
             "소자",
             "입력",
@@ -794,7 +794,7 @@ window.TOPICS["cs-seq-circuit"] = {
             [
               "RS",
               "SR: 00·01·10·11",
-              "Q·0·1·금지",
+              "Q·0·1·금지(Forbidden)",
               "S + R′Q"
             ],
             [
@@ -820,7 +820,7 @@ window.TOPICS["cs-seq-circuit"] = {
         },
         {
           "kind": "table",
-          "title": "여기표 (필요한 입력)",
+          "title": "여기표(Excitation Table) (필요한 입력)",
           "columns": [
             "Q → Q+",
             "SR",
@@ -857,26 +857,26 @@ window.TOPICS["cs-seq-circuit"] = {
         },
         {
           "kind": "concept",
-          "title": "카운터",
+          "title": "카운터(Counter)",
           "points": [
-            "동기 카운터는 각 플립플롭에 공통 클록을 연결한다. 비동기 리플 카운터에서는 한 단계의 출력이 다음 단계의 클록이 되므로 상태 변화가 단계별로 전파된다.",
-            "mod-N 카운터는 N개의 상태를 순환한다. N ≥ 2일 때 이진 부호화에 필요한 최소 플립플롭 수는 ⌈log_{2}N⌉이다. 2의 거듭제곱이 아닌 경우 사용하지 않는 상태가 남는다."
+            "동기 카운터(Synchronous Counter)는 각 플립플롭(Flip-Flop)에 공통 클록(Clock)을 연결한다. 비동기 리플 카운터(Asynchronous Ripple Counter)에서는 한 단계의 출력이 다음 단계의 클록이 되므로 상태 변화가 단계별로 전파된다.",
+            "mod-N 카운터는 N개의 상태를 순환한다. N ≥ 2일 때 이진 부호화(Binary Encoding)에 필요한 최소 플립플롭 수는 ⌈log_{2}N⌉이다. 2의 거듭제곱이 아닌 경우 사용하지 않는 상태가 남는다."
           ]
         },
         {
           "kind": "concept",
-          "title": "레지스터",
+          "title": "레지스터(Register)",
           "points": [
-            "레지스터는 여러 비트를 저장하는 플립플롭의 묶음이다. 시프트 레지스터는 클록마다 인접 자리로 비트를 옮긴다.",
-            "직렬 입출력은 비트를 차례로 주고받고 병렬 입출력은 여러 비트를 한꺼번에 전달한다. 시프트 레지스터는 직렬과 병렬 간 변환에 쓸 수 있다."
+            "레지스터는 여러 비트를 저장하는 플립플롭(Flip-Flop)의 묶음이다. 시프트 레지스터(Shift Register)는 클록(Clock)마다 인접 자리로 비트를 옮긴다.",
+            "직렬 입출력(Serial I/O)은 비트를 차례로 주고받고 병렬 입출력(Parallel I/O)은 여러 비트를 한꺼번에 전달한다. 시프트 레지스터는 직렬과 병렬 간 변환에 쓸 수 있다."
           ]
         },
         {
           "kind": "tip",
           "title": "시험 포인트",
           "points": [
-            "JK의 11은 토글이고 활성 1 RS의 11은 금지다.",
-            "특성표는 입력에서 다음 상태를 찾고, 여기표는 필요한 상태 전이에서 입력을 찾는다."
+            "JK의 11은 토글(Toggle)이고 활성 1 RS의 11은 금지다.",
+            "특성표(Characteristic Table)는 입력에서 다음 상태(Next State)를 찾고, 여기표(Excitation Table)는 필요한 상태 전이(State Transition)에서 입력을 찾는다."
           ]
         }
       ]

@@ -23,7 +23,12 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
       .replace(/_\{([^}]*)\}/g, "<sub>$1</sub>")
       .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
-      .replace(/`([^`]+)`/g, "<code>$1</code>");
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      /* 괄호 속 영어 용어 "(Fetch Cycle)"는 작고 흐리게 — 코드 안은 제외, "(A, B)" 같은 기호는 제외 */
+      .split(/(<code>[\s\S]*?<\/code>)/)
+      .map((seg) => (seg.startsWith("<code>") ? seg : seg.replace(/\(([A-Z][^()<>가-힣]*)\)/g,
+        (m, t) => (/[a-z]{2}/.test(t) ? `<span class="en-t">${m}</span>` : m))))
+      .join("");
   }
   const pct = (c, t) => (t ? Math.round((c / t) * 100) : 0);
   /* 저장된 카운터는 항상 0 이상의 정수로만 사용 (변조된 기록 방어) */
