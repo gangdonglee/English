@@ -139,6 +139,7 @@ window.STUDY_WIDGETS = window.STUDY_WIDGETS || {};
     const subject = subjectById(state.subject);
     renderNav();
     qs("#subject-name").textContent = subject.builtin ? "영어" : subject.name;
+    document.title = `전산직 ${subject.builtin ? "영어" : subject.name} 학습`;
     qs("#subject-desc").textContent = subject.desc || "";
     qs("#subject-eng").style.display = subject.builtin ? "" : "none";
     qs("#subject-study").style.display = subject.builtin ? "none" : "";
