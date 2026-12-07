@@ -133,6 +133,8 @@ window.TOPICS["cs-concurrency"] = {
   tabs: [
     { id: "theory", label: "핵심 이론", type: "theory", sections: [
       { kind: "concept", title: "경쟁 조건(Race Condition)과 임계 구역(Critical Section)", points: ["**경쟁 조건**은 공유 데이터에 접근하는 순서나 시점에 따라 결과가 달라지는 상황이다. 증가 연산도 읽기·계산·쓰기로 나뉘면 갱신이 유실될 수 있다.","**상호 배제(Mutual Exclusion)**는 같은 공유 자원의 임계 구역에 동시에 들어가지 못하게 한다. **진행(Progress)**은 임계 구역이 비었고 진입 희망자가 있을 때 선정이 무한히 미뤄지지 않는 조건이다. **한정 대기(Bounded Waiting)**는 요청 후 다른 실행 주체의 선행 진입 횟수에 상한을 둔다."] },
+      {"kind": "table", "title": "임계 구역 문제 해결 조건 3가지", "columns": ["조건", "의미"], "rows": [["상호 배제(Mutual Exclusion)", "한 프로세스가 임계 구역에 있으면 다른 프로세스는 들어갈 수 없다."], ["진행(Progress)", "임계 구역이 비어 있고 들어가려는 프로세스가 있으면, 진입할 프로세스 선택이 무한히 미뤄지면 안 된다."], ["한정 대기(Bounded Waiting)", "진입을 요청한 뒤 다른 프로세스가 먼저 들어가는 횟수에 한계가 있어야 한다(기아 방지)."]], "note": "교착상태(Deadlock)의 4가지 필요조건과 헷갈리기 쉽다. 아래 비교표 참고."},
+      {"kind": "table", "title": "헷갈림 주의: 임계 구역 조건 vs 교착상태 조건", "columns": ["구분", "임계 구역 해결 조건", "교착상태 필요조건"], "rows": [["개수", "3가지", "4가지"], ["내용", "상호 배제, 진행, 한정 대기", "상호 배제, 점유와 대기, 비선점, 순환 대기"], ["성격", "올바른 동기화가 **만족해야** 할 조건", "4개가 **동시에 성립하면** 교착상태 발생 가능"], ["공통 항목", "상호 배제", "상호 배제"]]},
       { kind: "table", title: "상호 배제(Mutual Exclusion) 구현", columns: ["방법","핵심"], rows: [["데커(Dekker)","의사 표시와 양보"],["피터슨(Peterson)","의사 표시와 차례"],["TestAndSet","검사와 설정을 원자화"]], note: "고전 데커와 피터슨은 두 실행 주체를 위한 소프트웨어 해법이다. 교과서 모형은 공유 메모리 연산에 순차적 일관성(Sequential Consistency)을 가정한다." },
       { kind: "concept", title: "세마포어(Semaphore)와 모니터(Monitor)", points: ["세마포어의 **P(wait)**는 허가를 하나 얻거나 얻을 수 있을 때까지 기다린다. **V(signal)**는 허가를 반환하고 필요하면 대기자를 깨운다. 두 연산은 원자적으로 처리한다.","**이진 세마포어(Binary Semaphore)**는 허가 상태가 0 또는 1이다. **계수 세마포어(Counting Semaphore)**는 여러 개의 동일한 자원에 대한 가용 수를 관리할 수 있다.","**모니터**는 공유 데이터와 연산을 묶고 한 번에 한 실행 주체의 활성 접근을 허용한다. 조건 변수(Condition Variable)의 wait는 모니터 락을 놓고 기다리며, 복귀 시 락을 다시 얻는다."] },
       { kind: "table", title: "고전 동기화(Synchronization) 문제", columns: ["문제","조정 대상","주의점"], rows: [["생산자-소비자(Producer–Consumer)","유한 버퍼(Bounded Buffer)","빈 칸·찬 칸·락"],["판독자-기록자(Readers–Writers)","공유 데이터","기록은 배타적"],["식사하는 철학자(Dining Philosophers)","인접 포크","순환 대기(Circular Wait) 해소"]], note: "빈 버퍼에서는 빈 칸 수가 용량이고 찬 칸 수는 0이다. 판독자 우선 방식에서는 기록자가 기아(Starvation)를 겪을 수 있다." },
@@ -155,6 +157,7 @@ window.TOPICS["cs-concurrency"] = {
     ] },
     { id: "memo", label: "암기 카드", type: "memo", cards: [
       { id: "cs-concurrency-m1", title: "임계 구역 조건", text: "임계 구역의 세 조건은 [[상호 배제]], [[진행]], [[한정 대기]]다." },
+      {"id": "cs-concurrency-m5", "title": "조건 개수 구분", "text": "임계 구역 해결 조건은 [[3]]가지, 교착상태 필요조건은 [[4]]가지이며 둘 다 [[상호 배제]]를 포함한다."},
       { id: "cs-concurrency-m2", title: "두 실행 주체", text: "피터슨 알고리즘은 [[진입 의사]]와 [[차례]]를 사용한다." },
       { id: "cs-concurrency-m3", title: "세마포어 연산", text: "허가 획득은 [[P]], 반환은 [[V]]다." },
       { id: "cs-concurrency-m4", title: "유한 버퍼", text: "생산자는 [[빈 칸]], 소비자는 [[찬 칸]]을 먼저 확보한다." },
@@ -175,7 +178,7 @@ window.TOPICS["cs-deadlock"] = {
       { kind: "concept", title: "회피(Avoidance)와 은행원 알고리즘(Banker's Algorithm)", points: ["각 프로세스의 최대 요구량을 알아야 한다. 요청을 가할당한 뒤 모든 프로세스가 완료할 수 있는 **안전 순서(Safe Sequence)**가 있는지 검사한다.","가용량을 Work에 복사한다. Need가 Work 이하인 미완료 프로세스를 골라 완료했다고 가정하고, 그 프로세스의 기존 Allocation을 Work에 더한다. 비교는 자원 종류별로 한다.","모든 프로세스를 처리할 수 있으면 안전하다. 불안전 상태(Unsafe State)에서도 당장 교착상태(Deadlock)가 발생하지 않을 수 있다."], formula: ["Need = Max − Allocation"] },
       { kind: "code", title: "은행원 알고리즘 안전 순서(Safe Sequence)", lang: "text", code: "     Allocation  Max  Need\nA      (1,0)   (2,2)  (1,2)\nB      (1,1)   (1,2)  (0,1)\nC      (1,1)   (3,3)  (2,2)\nWork: (0,1) → (1,2) → (2,2) → (3,3)\n완료:         B       A       C" },
       { kind: "concept", title: "탐지(Detection)와 회복(Recovery)", points: ["탐지는 할당을 허용하고 교착 발생 여부를 검사한다. 단일 인스턴스에서는 대기 그래프(Wait-for Graph)의 사이클을 검사할 수 있고, 복수 인스턴스에서는 현재 미충족 요청량과 가용량을 비교하는 탐지 알고리즘을 쓸 수 있다.","회복 방법은 프로세스 종료, 자원 선점, 체크포인트(Checkpoint)로의 롤백(Rollback) 등이다. 희생 대상을 반복 선정하면 기아(Starvation)가 생길 수 있다."] },
-      { kind: "tip", title: "시험 포인트", points: ["기아(Starvation)는 경쟁에서 계속 밀려 무기한 기다리는 현상이다. 우선순위 스케줄링(Priority Scheduling)에서는 대기 시간이 길수록 우선순위를 높이는 **에이징(Aging)**으로 완화할 수 있다.","안전성 검사에서 완료된 프로세스의 **기존 할당량**을 Work에 더한다. 남은 요구량을 빌려주었다가 완료 시 돌려받는 부분은 서로 상쇄된다."] },
+      { kind: "tip", title: "시험 포인트", points: ["교착상태 필요조건 4가지(상호 배제·점유와 대기·비선점·순환 대기)를 임계 구역 해결 조건 3가지(상호 배제·진행·한정 대기)와 혼동하지 않는다. 임계 구역 조건은 '병행 프로세스와 상호 배제' 주제에 정리되어 있다.","기아(Starvation)는 경쟁에서 계속 밀려 무기한 기다리는 현상이다. 우선순위 스케줄링(Priority Scheduling)에서는 대기 시간이 길수록 우선순위를 높이는 **에이징(Aging)**으로 완화할 수 있다.","안전성 검사에서 완료된 프로세스의 **기존 할당량**을 Work에 더한다. 남은 요구량을 빌려주었다가 완료 시 돌려받는 부분은 서로 상쇄된다."] },
     ] },
     { id: "quiz", label: "기출형 문제", type: "quiz", items: [
       { id: "cs-deadlock-q1", q: "모든 프로세스가 정해진 증가 순서로 자원을 요청하게 하면 부정되는 조건은?", options: ["순환 대기","비선점","상호 배제","점유와 대기"], answer: 0, exp: "자원 번호가 증가하는 방향으로만 요청하면 대기 관계가 출발점으로 돌아올 수 없다. 이미 얻은 낮은 번호의 자원을 보유하며 더 높은 번호를 기다리는 것은 가능하다.", source: "기출형" },
