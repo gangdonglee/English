@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, "..");
 global.window = {};
 require(path.join(ROOT, "subjects/curriculum.js"));
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const scripts = [...html.matchAll(/<script src="(subjects\/content\/[^"]+)"/g)].map((m) => m[1]);
+const scripts = [...html.matchAll(/<script src="(subjects\/content\/[^"?]+)(?:\?[^"]*)?"/g)].map((m) => m[1]);
 const missingFiles = scripts.filter((f) => !fs.existsSync(path.join(ROOT, f)));
 scripts.filter((f) => fs.existsSync(path.join(ROOT, f))).forEach((f) => require(path.join(ROOT, f)));
 const TOPICS = window.TOPICS;
