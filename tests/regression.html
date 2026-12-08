@@ -261,6 +261,24 @@
       const de = D().documentElement;
       ok(de.scrollWidth <= de.clientWidth, `360px 계산기 ${A}/${C}KB/${B}B/${Wy}: 가로 스크롤 없음`);
     }
+    /* ---------- CPU 스케줄링 계산기 ---------- */
+    await load("#cs/cs-cpu-scheduling/calc");
+    ok($(".sched-algos") && txt("#sched-out").includes("평균 대기시간"), "스케줄링 계산기 표시");
+    const stat = () => $$(".sched-stats b").map((b) => b.textContent);
+    ok(stat()[0] === "3" && stat()[1].startsWith("17÷3"), "FCFS 기본 예시: 평균 대기 3, 평균 반환 17÷3 → " + stat().join("/"));
+    await click($('.sched-algos .chip[data-a="rr"]'));
+    ok($(".sched-rr").style.display === "" && stat()[0] === "2", "RR q=2: 평균 대기 2 → " + stat()[0]);
+    ok($$(".g-seg").map((g) => g.textContent).join("") === "ABCAA", "RR 간트 순서 A B C A A");
+    await click($('[data-p="ex2"]'));
+    const q = $("#sched-q"); q.value = "4"; q.dispatchEvent(new Event("input")); await sleep(60);
+    ok(stat()[0] === "7" && stat()[1].startsWith("23÷2"), "RR q=4 P1~P4: 평균 대기 7, 반환 11.5 → " + stat().join("/"));
+    const bi = $('.sched-in tr[data-i="0"] input[data-k="burst"]'); bi.value = "0"; bi.dispatchEvent(new Event("input")); await sleep(60);
+    ok($("#sched-out .err-msg") !== null, "실행 시간 0 입력 시 오류 안내");
+    await click($("#sched-add"));
+    ok($$(".sched-in tbody tr").length === 5, "작업 추가");
+    ok((localStorage.getItem(CS) || "").includes("schedLast"), "계산기 입력값 저장(컴퓨터일반 키)");
+    await load("#cs/cs-cpu-scheduling/calc", 360);
+    { const de = D().documentElement; ok(de.scrollWidth <= de.clientWidth, `360px 스케줄링 계산기: 가로 스크롤 없음 (${de.scrollWidth} <= ${de.clientWidth})`); }
   } catch (e) {
     ok(false, "예외: " + e.message + "\n" + e.stack);
   }

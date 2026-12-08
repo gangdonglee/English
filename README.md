@@ -15,6 +15,7 @@
 **캐시 기억장치의 사상 방식** 주제에는 추가로
 - **시각화**: 블록 8개 · 라인 4개. 블록을 누르면 세 방식에서 저장 가능한 라인을 화살표·색으로 표시 + MOD 계산 과정
 - **주소 계산기**: 주소 길이·캐시 용량·블록 크기·사상 방식 → 라인/집합 수, 태그 비교 개수, Tag/Index/Offset 비트, 단계별 계산
+- **CPU 스케줄링 계산기**: FCFS·SJF·SRT·RR·우선순위·HRN → 간트 차트, 작업별 반환·대기·응답 시간, 평균 대기·반환시간 풀이
 - **계산 문제 자동 생성**: 7개 유형 4지선다, 흔한 실수 기반 오답 + 보기별 해설
 
 정보보호론은 목차 구조만 마련되어 있고 콘텐츠는 추후 추가합니다.
@@ -55,6 +56,7 @@
 | `subjects/study.js` | 과목 전환 + 콘텐츠 화면 렌더러 |
 | `subjects/cache-math.js` | 캐시 계산 · 문제 생성 로직 (화면과 분리) |
 | `subjects/widgets-cache.js` | 캐시 시각화 · 계산기 · 계산 문제 화면 |
+| `subjects/sched-math.js` · `subjects/widgets-sched.js` | CPU 스케줄링 계산 로직 · 계산기 화면 |
 | `subjects/study.css` | 컴퓨터일반 · 정보보호론 스타일 |
 | `tests/` | 자동 테스트 |
 
@@ -77,7 +79,7 @@
 과목별 "기록 초기화" 버튼은 해당 과목의 키만 지웁니다.
 
 ## 테스트
-- 계산 로직: `node tests/cache-math.test.js`
+- 계산 로직: `node tests/cache-math.test.js`, `node tests/sched-math.test.js`
 - 콘텐츠 형식(목차·문항 구조·정답 범위 등): `node tests/content.test.js`
 - 화면 · 회귀(영어 기록 보존 포함): 저장소 폴더에서 `python -m http.server 8765` 실행 후 `http://localhost:8765/tests/regression.html` 접속.
   이 테스트는 localhost에서만 동작하며, 실제 사이트 주소에서 열면 아무것도 하지 않습니다(학습 기록 보호).

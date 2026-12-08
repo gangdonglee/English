@@ -238,3 +238,31 @@ sub, sup { font-size: .72em; line-height: 0; }
 /* 한글 용어 옆 영어 병기 */
 .en-t { color: var(--muted); font-size: .86em; font-weight: 500; }
 .cmp .en-t { display: block; font-size: .8em; }
+
+/* ---------- CPU 스케줄링 계산기 ---------- */
+.sched-algos .chip { padding: 5px 11px; }
+.sched-rr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; }
+.sched-q { width: 170px; }
+.fld input, .sched-in input {
+  width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 6px; font-size: 14px; font-family: inherit; text-align: center;
+}
+.fld input { border-radius: 10px; padding: 9px 8px; }
+.fld input:focus, .sched-in input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.sched-chk { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; padding-bottom: 8px; }
+.sched-in td { padding: 4px; }
+.sched-del { padding: 4px 8px; }
+.sched-stats b { font-size: 16px; }
+.table-wrap { overflow-x: auto; }
+.sched-res { min-width: 520px; font-size: 13px; }
+.sched-res b { color: var(--good); }
+.gantt { display: flex; height: 42px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.g-seg { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; color: #0b1220; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.g-seg + .g-seg { border-left: 2px solid var(--card); }
+.g-seg.idle { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(148, 163, 184, .18) 6px 12px); color: var(--muted); font-weight: 500; font-size: 12px; }
+.g-ticks { position: relative; height: 20px; margin: 3px 0 4px; font-size: 12px; color: var(--muted); }
+.g-ticks span { position: absolute; transform: translateX(-50%); }
+.g-ticks span:first-child { transform: none; }
+.g-ticks span:last-child { transform: translateX(-100%); }
+.sched-log li { font-size: 13px; }
+@media (max-width: 640px) { .sched-stats { grid-template-columns: repeat(2, 1fr); } }
